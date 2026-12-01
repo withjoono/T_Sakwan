@@ -229,3 +229,7 @@
   .pms-soon small { margin-left: 0; }
   .pms-banner { font-size: 12px; }
 }
+
+/* /promo 사관반 섹션 — 반 칩 */
+.pmb-chips { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pmb-chips span { padding: 6px 12px; border-radius: 99px; border: 1px solid #ffffff33; background: #ffffff12; font-size: 12px; font-weight: 600; color: #eef3f6; }

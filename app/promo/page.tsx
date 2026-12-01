@@ -126,8 +126,8 @@ export default function PromoPage() {
     <>
       <JsonLd data={graph(breadcrumb([["홈", "/"], ["T사관 서비스 소개", "/promo"]]), faqPage(FAQ))} />
       <main>
-        <Link className="pms-banner" href="/promo/start">
-          🎁 기말고사 끝나면 바로 2028 준비 — T사관 모의 1회 무료 응시 <ArrowRight size={15} />
+        <Link className="pms-banner" href="/promo/ban">
+          🪖 2028 대비 겨울방학 사관반 모집 중 — 육사 · 해사 · 공사 · 국간사 · 경찰대반 <ArrowRight size={15} />
         </Link>
         {/* ===== HERO ===== */}
         <section className="pm-hero">
@@ -225,6 +225,59 @@ export default function PromoPage() {
               </ul>
             </div>
             <p className="pm-caption">※ 화면 예시입니다.</p>
+          </div>
+        </section>
+
+        {/* ===== 2028 사관반 모집 (2026-12) ===== */}
+        <section className="pm-section" id="ban">
+          <div className="pm-wrap">
+            <div className="pm-mentor">
+              <div>
+                <p className="eyebrow">
+                  <span />
+                  2028 사관반 · 모집 중
+                </p>
+                <h2>
+                  내년 사관학교 · 경찰대,
+                  <br />
+                  겨울방학 사관반에서 시작합니다
+                </h2>
+                <p>
+                  목표 학교별로 반을 나눠 같은 꿈을 가진 친구들과 매일 플랜을 세우고 겨룹니다. 멘토 선생님이 겨울방학 계획과
+                  생기부, 플래너를 맡고, 사관학교 1차 형식 시험으로 점수까지 비교합니다.
+                </p>
+                <div className="pmb-chips">
+                  {["육사반", "해사반", "공사반", "국간사반", "경찰대반"].map((b) => (
+                    <span key={b}>{b}</span>
+                  ))}
+                </div>
+                <Link className="solid-link" href="/promo/ban">
+                  사관반 모집 안내 보기 <ArrowRight size={18} />
+                </Link>
+              </div>
+              <ul>
+                <li>
+                  <span>방학 시작 전</span>
+                  <b>멘토와 겨울방학 계획 수립</b>
+                </li>
+                <li>
+                  <span>매일</span>
+                  <b>플랜 세우기 · 반 친구들과 학습량 경쟁</b>
+                </li>
+                <li>
+                  <span>주 1회</span>
+                  <b>멘토 선생님 플래너 검사</b>
+                </li>
+                <li>
+                  <span>방학 중</span>
+                  <b>사관학교 1차 형식 시험 · 점수 경쟁</b>
+                </li>
+                <li>
+                  <span>방학 내내</span>
+                  <b>지원 학교 맞춤 생기부 관리</b>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
 

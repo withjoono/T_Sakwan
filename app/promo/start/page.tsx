@@ -378,6 +378,50 @@ export default function PromoStartPage() {
           </div>
         </section>
 
+        {/* ===== 다음 단계: 사관반 ===== */}
+        <section className="pm-section">
+          <div className="pm-wrap">
+            <div className="pm-mentor">
+              <div>
+                <p className="eyebrow">
+                  <span />
+                  NEXT · 2028 사관반
+                </p>
+                <h2>
+                  1회로 출발점을 봤다면,
+                  <br />
+                  겨울방학은 사관반에서
+                </h2>
+                <p>
+                  육사·해사·공사·국간사·경찰대반으로 나눠 모집합니다. 매일 플랜을 세워 반 친구들과 겨루고, 멘토 선생님이 주 1회
+                  플래너를 검사하며 겨울방학 계획과 생기부를 함께 관리합니다.
+                </p>
+                <Link className="solid-link" href="/promo/ban">
+                  사관반 모집 안내 <ArrowRight size={18} />
+                </Link>
+              </div>
+              <ul>
+                <li>
+                  <span>반 구성</span>
+                  <b>육사 · 해사 · 공사 · 국간사 · 경찰대</b>
+                </li>
+                <li>
+                  <span>매일</span>
+                  <b>플랜 · 학습량 경쟁</b>
+                </li>
+                <li>
+                  <span>주 1회</span>
+                  <b>멘토 플래너 검사</b>
+                </li>
+                <li>
+                  <span>방학 중</span>
+                  <b>사관 1차 형식 시험 · 점수 경쟁</b>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* ===== 로드맵 ===== */}
         <section className="pm-section">
           <div className="pm-wrap">

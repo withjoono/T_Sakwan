@@ -160,3 +160,33 @@
 .school-card { overflow: hidden; }
 .school-card-photo { display: block; width: calc(100% + 36px); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: -21px -18px 18px; }
 @media (max-width: 760px) { .school-card-photo { width: calc(100% + 28px); margin: -18px -14px 14px; } }
+
+/* ===== 홈 — 2028 겨울방학 사관반 (2026-12) ===== */
+.home-ban { border-top: 0; }
+.home-ban-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.home-ban-grid .home-tool h3 { font-size: 17px; }
+.home-ban-classes { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding: 24px 28px; border-radius: 16px; background: #1c344b; color: #fff; }
+.home-ban-classes > p { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #e0b99d; }
+.home-ban-classes ul { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.home-ban-classes li { display: flex; flex-direction: column; padding: 9px 14px; border-radius: 10px; border: 1px solid #ffffff2e; background: #ffffff12; }
+.home-ban-classes li b { font-size: 14px; }
+.home-ban-classes li span { font-size: 10px; color: #a9b9c6; }
+.home-ban-classes .solid-link { background: #fffefa; color: #1c344b; }
+.home-ban-classes .solid-link:hover { background: #ece4d8; }
+.home-ban-flow { margin-top: 22px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border: 1px solid #e1e5e6; border-radius: 16px; background: #fff; overflow: hidden; }
+.home-ban-flow li { position: relative; padding: 20px 18px; border-right: 1px solid #eef0f1; display: flex; flex-direction: column; gap: 6px; }
+.home-ban-flow li:last-child { border-right: 0; }
+.home-ban-flow li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #d5dde2; }
+.home-ban-flow li.now::before { background: #aa624c; }
+.home-ban-flow span { font-size: 11px; font-weight: 700; color: #53697c; }
+.home-ban-flow li.now span { color: #aa624c; }
+.home-ban-flow b { font-size: 14px; color: #1d354a; }
+.home-ban-flow small { font-size: 11px; line-height: 1.7; color: #7b8892; }
+@media (max-width: 1100px) { .home-ban-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .home-ban-flow { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 760px) {
+  .home-ban-grid { grid-template-columns: 1fr; }
+  .home-ban-classes { padding: 20px; }
+  .home-ban-flow { grid-template-columns: 1fr; }
+  .home-ban-flow li { border-right: 0; border-bottom: 1px solid #eef0f1; padding-left: 22px; }
+  .home-ban-flow li::before { top: 0; bottom: 0; right: auto; width: 3px; height: auto; }
+}

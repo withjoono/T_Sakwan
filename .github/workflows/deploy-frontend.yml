@@ -53,7 +53,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        run: pnpm exec tsc --noEmit
+        run: |
+          ln -s "$GITHUB_WORKSPACE/Sakwan/node_modules" "$GITHUB_WORKSPACE/Music_College/node_modules"
+          pnpm exec tsc --noEmit
 
       - name: Build
         env:

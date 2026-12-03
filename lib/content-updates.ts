@@ -1,0 +1,28 @@
+/** 실제 콘텐츠 변경 이력 기준. 빌드 시점에 날짜를 만들지 않는다. */
+export const CONTENT_UPDATES: Record<string, string> = {
+  "/": "2026-11-26",
+  "/promo": "2026-11-11",
+  "/promo/start": "2026-11-11",
+  "/promo/ban": "2026-11-26",
+  "/promo/winter": "2026-11-25",
+  "/promo/guide": "2026-09-18",
+  "/promo/blog": "2026-12-03",
+  "/1cha": "2026-10-21",
+  "/mock": "2026-12-03",
+  "/mock/past": "2026-12-03",
+  "/interview": "2026-10-21",
+  "/sanggibu": "2026-12-03",
+  "/mentoring": "2026-09-18",
+  "/planner": "2026-10-21",
+  "/admission": "2026-09-20",
+  "/class/army": "2026-09-18",
+  "/class/airforce": "2026-09-18",
+  "/class/navy": "2026-09-18",
+  "/class/nursing": "2026-09-18",
+  "/class/police": "2026-09-18",
+  "/admission/army": "2026-09-18",
+  "/admission/airforce": "2026-09-18",
+  "/admission/navy": "2026-09-18",
+  "/admission/nursing": "2026-09-18",
+  "/admission/police": "2026-09-18"
+}

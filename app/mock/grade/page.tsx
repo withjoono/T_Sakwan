@@ -44,7 +44,7 @@ export default function GradeLandingPage() {
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-2xl">📚</div>
               <h2 className="text-xl font-bold text-gray-900">기출 채점</h2>
               <p className="mt-1 flex-1 text-sm text-gray-500">
-                사관·경찰 역대 기출(2022~2026)을 전용 OMR로 응시·채점하고 작년 합격선과 매칭합니다.
+                사관·경찰 역대 기출(2022~2026)을 전용 OMR로 응시·채점하고 과목별 점수와 오답을 확인합니다.
               </p>
               <Link href="/mock/past" className="mt-4">
                 <Button className="w-full bg-red-700 py-6 text-base font-bold text-white hover:bg-red-800">

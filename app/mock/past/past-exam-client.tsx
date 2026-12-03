@@ -1,14 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import Navigation from "@/components/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { useAuth } from "@/lib/use-auth"
-import { matchAll } from "@/lib/sakwan/cutoffs"
 import { getExamFormat } from "@/lib/sakwan/exam-format"
-import { loadScores } from "@/lib/sakwan/scores-store"
 import { ANSWER_KEY_AVAILABLE } from "@/lib/sakwan/answer-keys"
 import {
   ArrowLeft,
@@ -28,7 +26,7 @@ const PAST_YEARS = [2026, 2025, 2024, 2023, 2022] as const
 const STEPS = [
   { n: 1, title: "문제 풀이", desc: "제공되는 기출 PDF(또는 종이)로 실제 시험처럼 풀이합니다." },
   { n: 2, title: "OMR 입력", desc: "답안만 Sakwan OMR에 마킹. 주관식 숫자입력·선택과목 구간까지 그대로." },
-  { n: 3, title: "자동 채점·매칭", desc: "과목별 정답/오답 자동 표기 + 점수 + 작년 합격선 매칭까지 즉시." },
+  { n: 3, title: "자동 채점", desc: "과목별 정답·오답과 점수를 확인합니다." },
 ]
 
 export default function PastExamPage() {
@@ -36,24 +34,9 @@ export default function PastExamPage() {
   const [track, setTrack] = useState<ExamTrack>("saagwan")
   const [year, setYear] = useState<number>(2026)
 
-  const [latestScore, setLatestScore] = useState<number | null>(null)
-  const [manualScore] = useState<number>(258)
-
-  useEffect(() => {
-    if (!user?.id) return
-    void loadScores(String(user.id)).then((arr) => {
-      if (arr[0]) setLatestScore(arr[0].totalScore)
-    })
-  }, [user?.id])
-
-  const myScore = latestScore ?? manualScore
   const keyAvailable = ANSWER_KEY_AVAILABLE[`${track}-${year}`]
   const examFormat = getExamFormat(track)
   const examLink = `/mock/exam?track=${track}&year=${year}`
-
-  const visibleSchools = matchAll(myScore).filter((m) =>
-    track === "saagwan" ? m.meta.track === "saagwan" : m.meta.track === "police",
-  )
 
   return (
     <div className="min-h-screen bg-white">
@@ -76,7 +59,7 @@ export default function PastExamPage() {
             </span>
           </h1>
           <p className="max-w-2xl text-lg text-red-100">
-            2022–2026 사관·경찰 1차 기출을 그대로 OMR 응시 → 자동 채점 → 작년 합격선 매칭까지 한 화면에서.
+            2022–2026 사관·경찰 1차 기출을 그대로 OMR 응시 → 자동 채점 → 과목별 점수와 오답 확인까지 한 화면에서.
           </p>
         </div>
       </section>
@@ -250,58 +233,13 @@ export default function PastExamPage() {
           <div className="mt-5 flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
             <Info className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-700" />
             <div>
-              <strong>OMR 응시 방식:</strong> 문제지(PDF/종이)를 보면서 Sakwan에서 답안만 입력 → 자동 채점 → 합격선 매칭까지 즉시.
+              <strong>OMR 응시 방식:</strong> 문제지(PDF/종이)를 보면서 Sakwan에서 답안만 입력 → 자동 채점 → 과목별 점수와 오답 확인.
               문제 본문은 별도 제공(추후 PDF 다운로드 예정).
             </div>
           </div>
         </div>
       </section>
 
-      {/* 과거 합격 분석 */}
-      <section className="bg-gradient-to-b from-gray-50 to-white py-14">
-        <div className="container mx-auto max-w-5xl px-6">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1">
-            <BarChart3 className="h-4 w-4 text-red-700" />
-            <span className="text-xs font-bold text-red-700">과거 합격 분석</span>
-          </div>
-          <h2 className="mb-6 text-2xl font-bold text-gray-900">내 점수 vs 작년 합격선</h2>
-
-          <Card className="border-gray-200">
-            <CardContent className="space-y-6 p-8">
-              {visibleSchools.map(({ key, meta, pass, diff, cut }) => {
-                const myPct = (myScore / 300) * 100
-                const cutPct = (cut / 300) * 100
-                return (
-                  <div key={key}>
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="font-bold text-gray-900">
-                        {meta.icon} {meta.name}{" "}
-                        <span className="text-xs text-gray-400">(2025 합격컷 {cut})</span>
-                      </span>
-                      <span className={`rounded-full px-3 py-1 text-xs font-bold ${pass ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
-                        {pass ? `✓ 합격선 +${diff}` : `✗ 합격선 ${diff}`}
-                      </span>
-                    </div>
-                    <div className="relative h-8 w-full overflow-hidden rounded-lg bg-gray-100">
-                      <div className={`absolute top-0 h-full ${pass ? "bg-emerald-500" : "bg-red-500"}`} style={{ width: `${myPct}%` }} />
-                      <div className="absolute top-0 h-full w-[2px] bg-gray-900" style={{ left: `${cutPct}%` }} />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-white">나 {myScore}점</span>
-                    </div>
-                  </div>
-                )
-              })}
-            </CardContent>
-          </Card>
-
-          <div className="mt-8 text-center">
-            <Link href={examLink}>
-              <Button size="lg" className="bg-amber-500 px-8 py-6 text-lg font-bold text-white hover:bg-amber-600">
-                {year}년 기출 응시 시작 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

@@ -52,6 +52,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
       - name: Build
         env:
           # 공개 HTML 메타 태그 값. 저장소 Actions Variables에 등록한다.

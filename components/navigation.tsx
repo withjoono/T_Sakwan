@@ -27,7 +27,7 @@ export default function Navigation() {
     if (/^https?:\/\//.test(href)) return <a {...props} href={href} onClick={onClick}>{children}</a>
     return <Link {...props} href={href} onClick={onClick}>{children}</Link>
   }
-  return <SatelliteHeader
+  return <div data-nosnippet className="contents"><SatelliteHeader
     brand={{ name: "T사관", suffix: "사관", caption: "사관학교·경찰대 입시 준비", logoSrc: "/logo.png?v=2" }}
     pathname={pathname}
     LinkComponent={HeaderLink}
@@ -42,5 +42,5 @@ export default function Navigation() {
       shareTitle: "사관학교·경찰대 준비, 함께 보기",
       shareDescription: "현재 입시 정보를 공유하거나 학부모·선생님 계정과 연결하세요.",
     }}
-  />
+  /></div>
 }

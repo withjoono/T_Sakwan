@@ -60,6 +60,7 @@ const ACTIVITY_GUIDE = [
 ]
 
 export default function SanggibuPage() {
+  const [showExample, setShowExample] = useState(false)
   const [track, setTrack] = useState<Track>("saagwan")
   const [openIdx, setOpenIdx] = useState<number | null>(0)
   const [inputText, setInputText] = useState("")
@@ -96,13 +97,14 @@ export default function SanggibuPage() {
       </section>
 
       {/* 4대 평가축 점수 */}
-      <section className="bg-gradient-to-b from-white to-gray-50 py-16">
+      <section data-nosnippet className="bg-gradient-to-b from-white to-gray-50 py-16">
         <div className="container mx-auto max-w-5xl px-6">
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-900">4대 평가축 진단 결과</h2>
-            <p className="mt-2 text-gray-600">예시 데이터 — 실제 진단은 본인 생기부 업로드 후 확인.</p>
+            <h2 className="text-3xl font-bold text-gray-900">4대 평가축 화면 예시</h2>
+            <p className="mt-2 text-gray-600">아래 점수는 화면 설명용 가상 값이며 실제 학생 평가나 입학처 평가 결과가 아닙니다.</p>
           </div>
-          <Card className="border-gray-200">
+          <Button variant="outline" onClick={() => setShowExample(v => !v)} aria-expanded={showExample} aria-controls="record-score-example">{showExample ? "예시 점수 닫기" : "가상 점수 화면 예시 보기"}</Button>
+          {showExample && <div id="record-score-example" data-nosnippet className="mt-5">          <Card className="border-gray-200">
             <CardContent className="space-y-5 p-8">
               {SCORES[track].map((s) => (
                 <div key={s.label}>
@@ -116,7 +118,8 @@ export default function SanggibuPage() {
                 </div>
               ))}
             </CardContent>
-          </Card>
+          </Card></div>}
+
         </div>
       </section>
 

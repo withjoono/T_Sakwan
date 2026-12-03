@@ -6,14 +6,12 @@ import MockHubClient from "./mock-hub-client"
 
 export const metadata: Metadata = {
   title: "사관학교·경찰대 모의고사 — 기출 응시와 전국 석차 | T사관",
-  description:
-    "2022~2026년 사관학교·경찰대 1차 기출을 전용 OMR로 응시하면 자동 채점 후 작년 합격선과 바로 매칭됩니다. T사관이 직접 출제한 신유형 실전 모의고사는 7월 총 5회로, 전국 석차와 취약 단원 리포트를 제공합니다. 문과·이과 교차지원 시뮬레이션도 함께 확인하세요.",
+  description: "사관학교·경찰대 기출과 T사관 모의고사를 전용 OMR로 응시하고, 채점 결과와 오답을 확인하세요. 학교별 전형 안내와 1차 합불예측으로 준비를 이어갑니다.",
   alternates: { canonical: abs("/mock") },
   openGraph: {
     url: abs("/mock"),
     title: "사관학교·경찰대 모의고사 — 기출 응시와 전국 석차",
-    description:
-      "기출 OMR 자동 채점·합격선 매칭, T사관 실전 모의 7월 5회, 전국 석차와 취약 리포트.",
+    description: "사관학교·경찰대 기출과 T사관 모의고사를 전용 OMR로 응시하고, 채점 결과와 오답을 확인하세요. 학교별 전형 안내와 1차 합불예측으로 준비를 이어갑니다.",
   },
 }
 

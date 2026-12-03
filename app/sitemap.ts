@@ -1,5 +1,7 @@
+import { CONTENT_UPDATES } from "@/lib/content-updates"
+import { BLOG_POSTS } from "@/lib/blog-posts"
 import type { MetadataRoute } from "next"
-import { abs, CONTENT_UPDATED } from "@/lib/seo"
+import { abs } from "@/lib/seo"
 
 export const dynamic = "force-static"
 
@@ -27,6 +29,7 @@ const ENTRIES: Entry[] = [
   { path: "/promo/ban", priority: 0.8, changeFrequency: "monthly" },
   { path: "/promo/winter", priority: 0.8, changeFrequency: "monthly" },
   { path: "/promo/guide", priority: 0.7, changeFrequency: "monthly" },
+  ...BLOG_POSTS.map(p => ({ path: `/promo/blog/${p.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
   { path: "/promo/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/1cha", priority: 0.9, changeFrequency: "weekly" },
   { path: "/mock", priority: 0.9, changeFrequency: "weekly" },
@@ -53,7 +56,7 @@ const ENTRIES: Entry[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return ENTRIES.map(({ path, priority, changeFrequency }) => ({
     url: abs(path),
-    lastModified: CONTENT_UPDATED,
+    lastModified: CONTENT_UPDATES[path] ?? BLOG_POSTS.find(p => path === `/promo/blog/${p.slug}`)?.date,
     changeFrequency,
     priority,
   }))

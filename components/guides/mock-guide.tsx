@@ -66,7 +66,7 @@ export function PastGuide() {
           </div>
         ))}
       </Section>
-      <Section title="학교별 점수 산출 방식" lead="채점 후 원점수를 아래 산식으로 환산해 작년 합격선과 비교합니다.">
+      <Section title="학교별 점수 산출 방식" lead="아래는 모집요강에 명시된 점수 산출 방식입니다. 검증된 과거 합격선 자료는 현재 제공하지 않으며, 학교별 1차 예측은 서버에 제출한 성적으로 확인합니다.">
         {SCHOOL_LIST.map((s) => (
           <div key={s.slug} className="flex flex-col gap-3">
             <SubHeading>

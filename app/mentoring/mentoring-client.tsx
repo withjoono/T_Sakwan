@@ -268,7 +268,7 @@ export default function MentoringPage() {
                   </li>
                 ))}
               </ul>
-              <Button className="mt-8 w-full rounded-lg bg-amber-500 py-6 text-lg font-bold text-white hover:bg-amber-600">
+              <Button data-tskool-consult="expert" className="mt-8 w-full rounded-lg bg-amber-500 py-6 text-lg font-bold text-white hover:bg-amber-600">
                 멘토링 신청하기
               </Button>
               <p className="mt-3 text-center text-xs text-gray-400">반별 멘토 매칭 후 진행됩니다.</p>
@@ -348,7 +348,7 @@ export default function MentoringPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="mb-4 text-sm text-gray-700">"{m.intro}"</p>
-                  <Button className="w-full rounded-lg bg-gray-900 text-white hover:bg-gray-700">
+                  <Button data-tskool-consult="expert" className="w-full rounded-lg bg-gray-900 text-white hover:bg-gray-700">
                     <MessageCircle className="mr-2 h-4 w-4" />
                     멘토링 신청
                   </Button>

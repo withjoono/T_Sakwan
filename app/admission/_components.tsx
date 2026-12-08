@@ -227,6 +227,9 @@ export function Toc({ items }: { items: { id: string; label: string }[] }) {
   )
 }
 
+const CTA_CLASS =
+  "mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+
 /** 페이지당 하나만. 정보를 다 준 뒤에 배치한다. */
 export function AdmissionCTA({ cta }: { cta: AdmissionCta }) {
   return (
@@ -234,13 +237,20 @@ export function AdmissionCTA({ cta }: { cta: AdmissionCta }) {
       <div className="guide-cta-inner">
         <h2 className="text-2xl font-bold tracking-tight text-foreground">{cta.title}</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cta.body}</p>
-        <Link
-          href={cta.href}
-          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
-        >
-          {cta.label}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {cta.kind === "consult" ? (
+          // 상담 CTA 는 허브 공용 "거북이 안내 데스크"의 전문가 전화 요청 창을 연다(번호는 허브 한 곳에 모인다).
+          // next/link 를 쓰면 위젯이 막기 전에 라우터가 먼저 이동하므로 일반 <a> 로 둔다.
+          // 위젯이 안 뜨면 href 로 그대로 이동한다.
+          <a href={cta.href} data-tskool-consult="expert" className={CTA_CLASS}>
+            {cta.label}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        ) : (
+          <Link href={cta.href} className={CTA_CLASS}>
+            {cta.label}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   )

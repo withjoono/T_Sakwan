@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import Script from "next/script"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import "@tskool/satellite-header/styles.css"
@@ -86,6 +87,8 @@ export default function RootLayout({
         <DomainRedirect />
         {children}
         <SiteFooter />
+        {/* 거북쌤 안내 데스크 + 전문가 전화 요청 — 허브 공용 창. 번호는 허브에 저장되고 원장님께 문자가 간다 (Hub docs/context/consult-desk.md) */}
+        <Script src="https://www.tskool.kr/consult-widget.js" data-app="sakwan" strategy="afterInteractive" />
       </body>
     </html>
   )

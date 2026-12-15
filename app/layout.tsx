@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.png?v=2", type: "image/png" },
+      { url: "/logo.png?v=3", type: "image/png" },
     ],
-    apple: "/logo.png?v=2",
+    apple: "/logo.png?v=3",
   },
   // URL 공유 시(카톡·슬랙 등) 뜨는 미리보기.
   // openGraph.url 은 여기서 고정하지 않는다 — 고정하면 모든 하위 페이지가
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
     title: "T사관 — 사관학교·경찰대 입시 플랫폼",
     description: "사관학교·경찰대 수험생을 위한 모의고사·플래너·생기부·멘토링 플랫폼",
     locale: "ko_KR",
-    images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "T사관" }],
+    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, alt: "T사관" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "T사관 — 사관학교·경찰대 입시 플랫폼",
     description: "사관학교·경찰대 수험생을 위한 모의고사·플래너·생기부·멘토링 플랫폼",
-    images: ["/og-image.png?v=2"],
+    images: ["/og-image.png?v=3"],
   },
   // 값이 없으면 아무 태그도 렌더되지 않는다.
   // 로컬은 .env.local, CI는 같은 이름의 저장소 Actions Variables에 코드를 등록한다.

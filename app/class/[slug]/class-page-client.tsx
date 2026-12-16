@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react"
 import Link from "next/link"
+import { BAN_STARTS_TEXT, TEAM } from "@/lib/about"
 import { PageIntro } from "@/components/page-intro"
 import Navigation from "@/components/navigation"
 import { Button } from "@/components/ui/button"
@@ -87,30 +88,29 @@ export default function ClassPageClient({ data, panels, sourceDoc, updated, unce
         </div>
       </section>
 
-      {/* 반 활동 미리보기 + 멘토 */}
+      {/* 누가 관리하나 — 멘토 개인 카드는 본인 동의를 받은 것만 싣는다 */}
       <section className="bg-white py-16">
         <div className="container mx-auto max-w-5xl px-6">
-          <h2 className="mb-6 text-2xl font-bold text-gray-900">{data.shortName} 합격생 멘토</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {data.mentors.map((m) => (
-              <Card key={m.name} className={`border-2 ${c.border}`}>
+          <h2 className="mb-2 text-2xl font-bold text-gray-900">{data.shortName}은 누가 관리하나요</h2>
+          <p className="mb-6 text-sm text-gray-600">
+            2028 겨울방학 사관반 {BAN_STARTS_TEXT}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {TEAM.map((m) => (
+              <Card key={m.role} className={`border-2 ${c.border}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-full ${c.soft} ${c.text} text-lg font-black`}>
-                      {m.initial}
-                    </div>
-                    <div>
-                      <CardTitle className="text-base">{m.name}</CardTitle>
-                      <CardDescription className="text-xs">{m.school}</CardDescription>
-                    </div>
-                  </div>
+                  <CardDescription className={`text-xs font-bold ${c.text}`}>{m.role}</CardDescription>
+                  <CardTitle className="text-base">{m.who}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-700">"{m.intro}"</p>
+                  <p className="text-sm text-gray-700">{m.detail}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
+          <Link href="/about" className="mt-4 inline-block text-sm font-semibold underline">
+            운영진·강사진과 서비스 비용 보기
+          </Link>
         </div>
       </section>
 

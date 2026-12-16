@@ -38,3 +38,16 @@ source: claude.ai 프로젝트 문서 tsakwan-seo.md에서 이관 (2026-10-25)
 4. **얇은 페이지 보강**: `/1cha`·`/sanggibu`·`/planner`·`/mock` 본문 1,500자 이상, `/interview` 100문항 HTML 노출, 지난 일정 제거
 5. 블로그 실글 발행 + `CONTENT_UPDATED` 갱신
 6. 효과 측정: 서치콘솔 쿼리, Analytics referrer `chatgpt.com`·`perplexity.ai`
+
+## 2026-12-16 AI 검색 순위 대응 (ChatGPT "사관학교 전문학원 추천" 답변 기준)
+
+ChatGPT가 T사관을 "온라인 1위"로 두되 전체 1위에서는 뺀 이유: 강사진·운영자 이력 없음, 국영수 강의·면접 대비 "확인 필요", 개강일 없음. 반대로 근거로 쓴 /mentoring 에는 예시 멘토·예시 후기가 실제처럼 실려 있었다.
+
+- **`lib/about.ts` = 운영진·강사진·사관반 개강일·서비스 가격의 원본(SSOT).** /about, 메인, /promo, /mentoring, /class/*, 루트 description 이 여기서 읽는다. 값은 운영자가 확인해 준 것만(2026-12-16).
+- `public/llms.txt` 신설 — 정적 파일이라 `lib/about.ts` 를 고치면 **같이 고칠 것**.
+- `/about` 신설 — 운영진·강사진, 서비스·비용 표, 준비 중 목록, 학원·인강과 병행, 숫자 공개 원칙, FAQ(FAQPage), OfferCatalog JSON-LD.
+- 예시 멘토 명단·예시 후기 제거: /mentoring, /class/*, /interview(가상 예약 슬롯). /planner 는 "예시 화면" 띠 추가.
+- 데모 기능을 작동하는 것처럼 쓴 title·description 정정: 루트, /promo, /mock, /mock/past(경찰대 채점 준비 중), /sanggibu(AI 진단 준비 중), /planner.
+- 메인 title 은 캠페인과 무관하게 엔티티 문장 기반으로 고정. 캠페인 문구는 히어로에서만 바꾼다.
+- 블로그 `choose-academy`(사관학교 학원 고르는 법) — "사관학교 학원 추천" 질의용. 작성 주체(T사관)를 본문에 밝힘.
+- 실명 후기·멘토 이력은 본인 동의를 받은 것만 싣는다. 합격자 수는 전체 수강생·중복 합격 제외·기준일과 함께만.

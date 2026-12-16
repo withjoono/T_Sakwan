@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import { PageIntro } from "@/components/page-intro"
 import Navigation from "@/components/navigation"
@@ -77,14 +78,6 @@ const CHECKLIST = {
     "답변 중 모르는 질문은 솔직히",
   ],
 }
-
-const MOCK_SLOTS = [
-  { date: "06.10 (수)", time: "19:00", mentor: "김O준 (육사 24기)", available: true },
-  { date: "06.11 (목)", time: "20:00", mentor: "유O재 (경찰대 41기)", available: true },
-  { date: "06.13 (토)", time: "10:00", mentor: "오O진 (국간사 67기)", available: false },
-  { date: "06.13 (토)", time: "14:00", mentor: "정O호 (공사 73기)", available: true },
-  { date: "06.14 (일)", time: "11:00", mentor: "조O린 (해사 80기)", available: true },
-]
 
 export default function InterviewPage() {
   const [activeStage, setActiveStage] = useState(0)
@@ -204,43 +197,25 @@ export default function InterviewPage() {
         </div>
       </section>
 
-      {/* 모의면접 예약 */}
+      {/* 면접 선생님 — 실제 예약 슬롯이 생기기 전까지 가상 일정·멘토 이름을 싣지 않는다 */}
       <section className="bg-white py-16">
         <div className="container mx-auto max-w-5xl px-6">
-          <div className="mb-6">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1">
-              <CalendarCheck className="h-4 w-4 text-amber-700" />
-              <span className="text-xs font-bold text-amber-700">합격생 모의면접 예약</span>
-            </div>
-            <h2 className="text-3xl font-bold text-gray-900">합격생 멘토와 1:1 실전 연습</h2>
-            <p className="mt-2 text-sm text-gray-500">30분 화상 모의면접 + 직후 영상 피드백.</p>
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1">
+            <CalendarCheck className="h-4 w-4 text-amber-700" />
+            <span className="text-xs font-bold text-amber-700">2차 면접 준비</span>
           </div>
-
-          <div className="grid gap-3 md:grid-cols-2">
-            {MOCK_SLOTS.map((slot, i) => (
-              <div
-                key={i}
-                className={`flex items-center justify-between rounded-xl border-2 p-4 ${
-                  slot.available ? "border-gray-200 bg-white hover:border-amber-300" : "border-gray-100 bg-gray-50"
-                }`}
-              >
-                <div>
-                  <div className="text-sm font-bold text-gray-900">{slot.mentor.split(" (")[1]?.replace(")", "") ?? ""} 합격생 멘토</div>
-                  <div className="mt-1 text-xs text-gray-500">{slot.mentor} · 일정은 신청 후 조율</div>
-                </div>
-                <Button
-                  size="sm"
-                  disabled={!slot.available}
-                  className={
-                    slot.available
-                      ? "bg-amber-500 text-white hover:bg-amber-600"
-                      : "bg-gray-200 text-gray-400"
-                  }
-                >
-                  {slot.available ? "예약하기" : "마감"}
-                </Button>
-              </div>
-            ))}
+          <h2 className="text-3xl font-bold text-gray-900">사관학교 출신 선생님과 면접을 준비합니다</h2>
+          <p className="mt-3 text-gray-600">
+            T사관의 2차 면접은 육군·해군·공군사관학교를 졸업한 선생님이 맡습니다. 운영은 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장이 함께합니다.
+            면접 수업 일정과 비용은 상담으로 안내합니다.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button data-tskool-consult="expert" className="bg-amber-500 text-white hover:bg-amber-600">
+              면접 준비 상담 요청
+            </Button>
+            <Link href="/about" className="inline-flex items-center rounded-md border border-gray-300 px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50">
+              운영진·강사진 보기
+            </Link>
           </div>
         </div>
       </section>

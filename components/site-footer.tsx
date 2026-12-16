@@ -30,6 +30,9 @@ export function SiteFooter() {
               <span>서울시 성북구 화랑로 211 성북구 기술창업센터 105호</span>
             </div>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-1 text-sm font-medium sm:justify-start">
+              <Link href="/about" className="text-gray-600 transition-colors hover:text-gray-900">
+                T사관 소개
+              </Link>
               <a
                 href={`${HUB}/explain/service`}
                 target="_blank"

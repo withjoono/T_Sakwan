@@ -1,0 +1,131 @@
+/**
+ * T사관이 "누가·무엇을·얼마에" 하는지 — /about, /mentoring, /promo, 메인, llms.txt 가 함께 쓰는 원본.
+ *
+ * AI 검색(ChatGPT·Gemini·Google AI 개요)이 학원·서비스를 비교할 때 인용하는 근거는
+ * 운영자 경력, 강사진, 개강일, 가격이다. 여기 값은 운영자가 직접 확인해 준 것만 쓴다.
+ * - 운영진·강사진: 2026-12-16 운영자 답변
+ * - 사관반 개강일: 2026-12-16 운영자 답변 (비용·정원은 미정 → 쓰지 않음)
+ * - 멘토링 월 48만원: 2026-12-16 운영자 확인(실제 운영 중)
+ * - 모의고사 가격: lib/sakwan/mock-products.ts
+ *
+ * public/llms.txt 는 정적 파일이라 이 값을 자동으로 읽지 않는다. 여기를 고치면 llms.txt 도 같이 고칠 것.
+ */
+
+/** AI가 그대로 인용하도록 홈·/promo·/about·llms.txt·Organization JSON-LD 에 같은 문장을 쓴다. */
+export const ENTITY_SENTENCE =
+  "T사관은 육사·해사·공사·국간사·경찰대 준비생이 1차 기출과 모의고사를 온라인으로 풀고 바로 채점·분석받으며, 학교별 사관반과 합격생 1:1 멘토링으로 매일의 계획과 생기부를 관리받는 사관학교·경찰대 준비 플랫폼입니다."
+
+/** 짧은 버전 — description·카드용 */
+export const ENTITY_SHORT =
+  "사관학교·경찰대 1차 기출 자동 채점, T사관 모의고사, 학교별 사관반, 합격생 1:1 멘토링을 한 곳에서."
+
+export type TeamMember = { role: string; who: string; detail: string }
+
+export const TEAM: TeamMember[] = [
+  {
+    role: "운영",
+    who: "아이엔지 사관학원 원장",
+    detail: "사관학교 입시 학원을 20년 넘게 운영해 왔습니다.",
+  },
+  {
+    role: "국어 · 영어 · 수학",
+    who: "사관학교 대비 수업 7~8년 강사진",
+    detail: "사관학교 1차 필기(국어·영어·수학) 수업을 7~8년 해 온 선생님들입니다.",
+  },
+  {
+    role: "2차 면접",
+    who: "육군·해군·공군사관학교 출신 선생님",
+    detail: "사관학교를 직접 졸업한 선생님이 2차 면접 준비를 맡습니다.",
+  },
+  {
+    role: "1:1 멘토링",
+    who: "사관학교·경찰대 합격생 멘토",
+    detail: "지원 학교에 합격한 멘토가 주 1회 화상으로 플래너 실행, 주간 학습 테스트, 체력 준비 상태를 점검합니다.",
+  },
+]
+
+/** 운영사 — components/site-footer.tsx 사업자 정보와 같게 유지 */
+export const COMPANY = {
+  name: "(주)거북스쿨",
+  ceo: "강준호",
+  address: "서울시 성북구 화랑로 211 성북구 기술창업센터 105호",
+  phone: "042-484-3356",
+}
+
+export type BanStart = { label: string; iso: string; text: string }
+
+/** 2028학년도 대비 겨울방학 사관반 개강일 */
+export const BAN_STARTS: BanStart[] = [
+  { label: "1차 개강", iso: "2026-12-28", text: "2026년 12월 28일" },
+  { label: "2차 개강", iso: "2027-01-04", text: "2027년 1월 4일" },
+]
+
+export const BAN_STARTS_TEXT = BAN_STARTS.map((s) => `${s.label} ${s.text}`).join(" · ")
+
+export type Offer = {
+  name: string
+  what: string
+  price: string
+  /** schema.org Offer.price — 숫자만. 무료는 "0". 미정이면 undefined */
+  priceValue?: string
+  href: string
+}
+
+/** 지금 실제로 이용할 수 있는 것만. 준비 중인 기능은 PREPARING 으로 따로 둔다. */
+export const OFFERS: Offer[] = [
+  {
+    name: "사관학교 1차 기출 온라인 응시·OMR 자동 채점",
+    what: "2022~2026학년도 5개년 국어·영어·수학 기출을 실제 정답표·배점표로 채점하고 과목별 결과와 오답을 보여 줍니다.",
+    price: "무료 (T스쿨 계정)",
+    priceValue: "0",
+    href: "/mock/past",
+  },
+  {
+    name: "T사관 모의고사 (국어·영어·수학, 해설 포함)",
+    what: "사관학교 1차 형식의 자체 모의고사 5회. 문제지·답지·해설 PDF와 온라인 채점.",
+    price: "1회 무료 · 5회 패키지 180,000원",
+    priceValue: "180000",
+    href: "/mock/tsagwan",
+  },
+  {
+    name: "성적·취약 유형·오답 분석",
+    what: "응시 결과로 과목별 정답률, 회차별 추이, 취약 유형, 오답을 정리합니다.",
+    price: "무료 (응시하면 자동)",
+    priceValue: "0",
+    href: "/mock",
+  },
+  {
+    name: "1차 합불 예측",
+    what: "1차 시험 직후 가채점 원점수를 입력하면 서버가 표준점수로 환산해 모집단위별로 판정합니다.",
+    price: "무료",
+    priceValue: "0",
+    href: "/1cha",
+  },
+  {
+    name: "합격생 1:1 멘토링",
+    what: "주 1회 화상 관리(플래너 실행·주간 학습 테스트·체력 준비) + 월 1회 학부모 상담 + 월 1회 학생 상담.",
+    price: "월 48만원",
+    priceValue: "480000",
+    href: "/mentoring",
+  },
+  {
+    name: "2028 겨울방학 사관반",
+    what: "육사·해사·공사·국간사·경찰대 반별 운영. 멘토와 방학 계획 수립, 매일 플랜·학습량 경쟁, 주 1회 플래너 검사, 사관 1차 형식 시험 점수 경쟁, 생기부 관리.",
+    price: `${BAN_STARTS_TEXT} · 비용은 상담 시 안내`,
+    href: "/promo/ban",
+  },
+  {
+    name: "2027 학교별 전형 안내",
+    what: "육사·해사·공사·국간사·경찰대 모집요강 원문을 기준으로 일정·정원·1차·2차·체력·학생부 반영을 정리했습니다.",
+    price: "무료",
+    priceValue: "0",
+    href: "/admission",
+  },
+]
+
+/** 아직 준비 중 — "지금 된다"고 쓰지 않는다 */
+export const PREPARING = [
+  "경찰대 1차 기출 자동 채점 (정답표 확보 후 공개)",
+  "T스쿨 스터디플래너의 겨울방학 플랜 기능",
+  "생기부 PDF 업로드 AI 진단",
+]

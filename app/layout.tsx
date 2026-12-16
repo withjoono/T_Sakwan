@@ -9,6 +9,7 @@ import { DomainRedirect } from "./domain-redirect"
 import { SiteFooter } from "@/components/site-footer"
 import JsonLd from "@/components/json-ld"
 import { ORGANIZATION, SITE_NAME, SITE_URL, WEBSITE, graph } from "@/lib/seo"
+import { ENTITY_SENTENCE, ENTITY_SHORT } from "@/lib/about"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,11 +28,10 @@ export const metadata: Metadata = {
   title: {
     // 페이지가 자기 title 을 지정하지 않았을 때만 쓰이는 기본값.
     // 새 페이지를 만들면 반드시 그 페이지의 title 을 따로 지정할 것.
-    default: "T사관 — 사관학교·경찰대 입시 플랫폼 | 모의고사·플래너·생기부",
+    default: "T사관 — 사관학교·경찰대 준비 플랫폼 | 1차 기출 채점·모의고사·사관반·합격생 멘토링",
     template: "%s",
   },
-  description:
-    "육·해·공군 사관학교, 국군간호사관학교, 경찰대 수험생 전문 플랫폼. 전용 OMR 모의고사·과거 합격선 매칭, 반별 학습량 경쟁 플래너, 생기부 AI 진단, 합격생 1:1 멘토링을 한 곳에서.",
+  description: ENTITY_SENTENCE,
   // alternates.canonical 은 여기(루트 layout)에 두지 않는다.
   // Next 가 모든 하위 라우트에 상속시켜 전 페이지가 홈의 중복으로 선언된다.
   // 아이콘·OG 카드는 Hub/brand 가 배포하는 공용 T스쿨 자산.
@@ -49,15 +49,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: "T사관 — 사관학교·경찰대 입시 플랫폼",
-    description: "사관학교·경찰대 수험생을 위한 모의고사·플래너·생기부·멘토링 플랫폼",
+    title: "T사관 — 사관학교·경찰대 준비 플랫폼",
+    description: ENTITY_SHORT,
     locale: "ko_KR",
     images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, alt: "T사관" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "T사관 — 사관학교·경찰대 입시 플랫폼",
-    description: "사관학교·경찰대 수험생을 위한 모의고사·플래너·생기부·멘토링 플랫폼",
+    title: "T사관 — 사관학교·경찰대 준비 플랫폼",
+    description: ENTITY_SHORT,
     images: ["/og-image.png?v=3"],
   },
   // 값이 없으면 아무 태그도 렌더되지 않는다.

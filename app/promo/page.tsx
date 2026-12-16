@@ -23,6 +23,7 @@ import {
 import JsonLd from "@/components/json-ld"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
+import { BAN_STARTS_TEXT, ENTITY_SENTENCE } from "@/lib/about"
 
 /*
  * /promo — T사관 사용자 모집용 서비스 소개 페이지 (2026-10 재작성)
@@ -33,9 +34,8 @@ import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 
 const HUB_URL = process.env.NEXT_PUBLIC_HUB_URL || "https://tskool.kr"
 
-const TITLE = "T사관 — 사관학교·경찰대 준비를 한 앱에서 | 모의고사·플래너·생기부·면접"
-const DESCRIPTION =
-  "육사·해사·공사·국간사·경찰대 준비생을 위한 T사관. 1차 기출 OMR 자동 채점과 T사관 모의고사, 성적·취약 분석, 1차 합불 예측, 스터디플래너·운동 인증, 생기부 진단, 2차 면접 대비, 합격생 1:1 멘토링까지 T스쿨 계정 하나로."
+const TITLE = "T사관 서비스 소개 — 사관학교·경찰대 1차 기출 채점·모의고사·사관반·합격생 1:1 멘토링"
+const DESCRIPTION = `${ENTITY_SENTENCE} 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장, 사관 수업 7~8년 국영수 강사진, 육·해·공사 출신 면접 선생님이 함께합니다. 1차 기출 채점 무료, T사관 모의고사 1회 무료, 합격생 멘토링 월 48만원, 2028 사관반 ${BAN_STARTS_TEXT}.`
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -100,6 +100,14 @@ const TIMELINE = [
 
 const FAQ = [
   {
+    q: "누가 운영하나요?",
+    a: "20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장이 함께 운영합니다. 국어·영어·수학은 사관학교 대비 수업 7~8년 선생님들, 2차 면접은 육군·해군·공군사관학교 출신 선생님, 1:1 멘토링은 사관학교·경찰대 합격생 멘토가 맡습니다. 자세한 내용은 T사관 소개(/about)에 있습니다.",
+  },
+  {
+    q: "2028 겨울방학 사관반은 언제 개강하나요?",
+    a: `${BAN_STARTS_TEXT}입니다. 육사·해사·공사·국간사·경찰대 반으로 나눠 운영하고, 비용과 신청 방법은 상담으로 안내합니다.`,
+  },
+  {
     q: "어떤 계정으로 이용하나요?",
     a: "T스쿨 공통 계정 하나로 로그인합니다. 학부모·선생님은 T스쿨에서 학생 계정과 연동해 준비 상황을 함께 볼 수 있습니다.",
   },
@@ -109,7 +117,7 @@ const FAQ = [
   },
   {
     q: "비용은 어떻게 되나요?",
-    a: "전형 안내와 기출 모의고사 응시·채점은 로그인하면 별도 결제 없이 이용합니다. T사관 모의고사는 회차 패키지(2026년 7월 5회 패키지 180,000원)로, 합격생 1:1 멘토링 정규 프로그램은 월 48만원입니다.",
+    a: "전형 안내와 사관학교 기출 응시·채점은 로그인하면 별도 결제 없이 이용합니다. T사관 모의고사는 1회 무료이고 5회 패키지는 180,000원, 합격생 1:1 멘토링 정규 프로그램은 월 48만원입니다.",
   },
   {
     q: "1차 합불 예측은 어떻게 계산하나요?",

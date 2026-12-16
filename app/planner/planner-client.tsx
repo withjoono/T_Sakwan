@@ -86,6 +86,11 @@ export default function PlannerPage() {
 
       {/* Hero */}
       <PageIntro eyebrow="YOUR DAILY ROUTINE" title="목표를 향한 오늘의 계획." description="공부와 체력 준비를 계획하고, 매일의 작은 실천을 쌓아가세요." />
+      <div className="mx-auto mt-4 max-w-5xl px-6">
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          아래 일정·반별 랭킹·운동 인증·멘토 피드백은 <b>예시 화면</b>입니다. 이름과 숫자는 실제 학생·멘토가 아닙니다. 사관반에서는 멘토 선생님이 주 1회 실제 플래너를 검사합니다.
+        </p>
+      </div>
 
       {/* 오늘의 일정 데모 + 진행률 */}
       <section className="bg-gradient-to-b from-white to-gray-50 py-16">

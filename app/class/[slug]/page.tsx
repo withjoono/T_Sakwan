@@ -17,7 +17,6 @@ export type ClassData = {
   heroGradient: string
   accentColor: string
   badge: string
-  mentors: { initial: string; name: string; school: string; intro: string }[]
 }
 
 const CLASSES: Record<SchoolSlug, Omit<ClassData, "name" | "tagline" | "message" | "badge">> = {
@@ -27,11 +26,6 @@ const CLASSES: Record<SchoolSlug, Omit<ClassData, "name" | "tagline" | "message"
     icon: "🟢",
     heroGradient: "from-green-700 via-emerald-800 to-slate-900",
     accentColor: "green",
-    mentors: [
-      { initial: "김", name: "김O준", school: "육사 24기", intro: "1차 점프 60→78점" },
-      { initial: "박", name: "박O서", school: "육사 23기", intro: "재수 끝에 합격" },
-      { initial: "이", name: "이O민", school: "육사 25기", intro: "체력 8주 단축" },
-    ],
   },
   airforce: {
     slug: "airforce",
@@ -39,11 +33,6 @@ const CLASSES: Record<SchoolSlug, Omit<ClassData, "name" | "tagline" | "message"
     icon: "🔷",
     heroGradient: "from-sky-700 via-blue-800 to-slate-900",
     accentColor: "sky",
-    mentors: [
-      { initial: "정", name: "정O호", school: "공사 73기", intro: "시력 변수 미리 체크" },
-      { initial: "한", name: "한O은", school: "공사 74기", intro: "공간능력 만점 비결" },
-      { initial: "윤", name: "윤O아", school: "공사 73기", intro: "면접 시사 답변 설계" },
-    ],
   },
   navy: {
     slug: "navy",
@@ -51,11 +40,6 @@ const CLASSES: Record<SchoolSlug, Omit<ClassData, "name" | "tagline" | "message"
     icon: "🔵",
     heroGradient: "from-blue-700 via-indigo-800 to-slate-900",
     accentColor: "blue",
-    mentors: [
-      { initial: "조", name: "조O린", school: "해사 80기", intro: "실전 가이드" },
-      { initial: "강", name: "강O찬", school: "해사 79기", intro: "비수도권 1년 합격" },
-      { initial: "임", name: "임O율", school: "해사 81기", intro: "신체 기준 통과 코칭" },
-    ],
   },
   nursing: {
     slug: "nursing",
@@ -63,11 +47,6 @@ const CLASSES: Record<SchoolSlug, Omit<ClassData, "name" | "tagline" | "message"
     icon: "🏥",
     heroGradient: "from-pink-600 via-rose-700 to-slate-900",
     accentColor: "pink",
-    mentors: [
-      { initial: "오", name: "오O진", school: "국간사 67기", intro: "면접·인성 노하우" },
-      { initial: "신", name: "신O아", school: "국간사 66기", intro: "내성적 → 면접 자신감" },
-      { initial: "백", name: "백O연", school: "국간사 68기", intro: "체력 1년 빌드업" },
-    ],
   },
   police: {
     slug: "police",
@@ -75,11 +54,6 @@ const CLASSES: Record<SchoolSlug, Omit<ClassData, "name" | "tagline" | "message"
     icon: "👮",
     heroGradient: "from-indigo-700 via-blue-900 to-slate-900",
     accentColor: "indigo",
-    mentors: [
-      { initial: "유", name: "유O재", school: "경찰대 41기", intro: "재수 후 합격" },
-      { initial: "남", name: "남O석", school: "경찰대 40기", intro: "체력 PT 1점차 합격" },
-      { initial: "권", name: "권O희", school: "경찰대 41기", intro: "여학생 경쟁률 전략" },
-    ],
   },
 }
 

@@ -23,6 +23,7 @@ const POSTS = BLOG_POSTS.map((post, i) => ({ ...post, href: `/promo/blog/${post.
 
 const CATEGORIES = [
   "전체",
+  "학원 선택",
   "지원 전략",
   "면접 대비",
   "체력·2차",

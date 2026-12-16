@@ -18,7 +18,7 @@ export default function PromoLayout({
       <footer className="pm-footer">
         © 거북스쿨 · T사관 — 육·해·공군 사관학교 · 국군간호사관학교 · 경찰대 입시 준비
         <br />
-        T스쿨 공통 계정으로 이용합니다 ·{" "}
+        <a href="/about">T사관 소개 · 운영진·강사진</a> · T스쿨 공통 계정으로 이용합니다 ·{" "}
         <a href="https://tskool.kr" target="_blank" rel="noopener noreferrer">
           tskool.kr
         </a>

@@ -5,6 +5,8 @@
  * (불일치하면 구조화 데이터가 통째로 무시된다.)
  */
 
+import { ENTITY_SENTENCE } from "./about"
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tsakwan.kr"
 export const SITE_NAME = "T사관"
 
@@ -13,7 +15,7 @@ export const SITE_NAME = "T사관"
  * 빌드마다 오늘 날짜를 넣지 말 것 — 내용이 그대로인데 매번 "수정됨"을 주장하면
  * AI 검색의 신선도 판단에서 신뢰도만 깎인다. 본문을 실제로 고쳤을 때만 바꾼다.
  */
-export const CONTENT_UPDATED = "2026-10-21"
+export const CONTENT_UPDATED = "2026-12-16"
 
 /** 절대 URL. sitemap·JSON-LD는 상대경로를 허용하지 않는다. */
 export const abs = (p: string) => `${SITE_URL}${p.startsWith("/") ? p : `/${p}`}`
@@ -23,7 +25,8 @@ export const ORGANIZATION = {
   "@type": "EducationalOrganization",
   "@id": abs("/#organization"),
   name: "(주)거북스쿨",
-  alternateName: SITE_NAME,
+  alternateName: [SITE_NAME, "티사관"],
+  description: ENTITY_SENTENCE,
   url: SITE_URL,
   logo: abs("/logo.png"),
   telephone: "+82-42-484-3356",
@@ -34,6 +37,20 @@ export const ORGANIZATION = {
     addressRegion: "서울특별시",
     addressCountry: "KR",
   },
+  areaServed: { "@type": "Country", name: "대한민국" },
+  knowsAbout: [
+    "육군사관학교 입시",
+    "해군사관학교 입시",
+    "공군사관학교 입시",
+    "국군간호사관학교 입시",
+    "경찰대학 입시",
+    "사관학교 1차 필기시험",
+    "사관학교 2차 면접·체력검정",
+  ],
+  // components/site-footer.tsx 의 소셜 채널과 같게 유지
+  sameAs: ["https://www.youtube.com/@turtleschool_official", "https://cafe.naver.com/turtlecorp"],
+  /** 운영진·강사진 상세는 /about */
+  subjectOf: { "@id": abs("/about#page") },
 } as const
 
 export const WEBSITE = {

@@ -24,6 +24,7 @@ const ADMISSION_SLUGS = ["army", "navy", "airforce", "nursing", "police"] as con
 
 const ENTRIES: Entry[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.9, changeFrequency: "monthly" },
   { path: "/promo", priority: 0.9, changeFrequency: "monthly" },
   { path: "/promo/start", priority: 0.8, changeFrequency: "monthly" },
   { path: "/promo/ban", priority: 0.8, changeFrequency: "monthly" },

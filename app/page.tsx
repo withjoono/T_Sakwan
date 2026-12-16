@@ -1,18 +1,19 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardCheck, FileText, ListChecks, ShieldCheck, Snowflake, Swords, Target, Trophy } from "lucide-react"
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardCheck, FileText, ListChecks, ShieldCheck, Snowflake, Swords, Target, Trophy, Users } from "lucide-react"
 import Navigation from "@/components/navigation"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs } from "@/lib/seo"
+import { BAN_STARTS_TEXT, ENTITY_SENTENCE, TEAM } from "@/lib/about"
 
 export const metadata: Metadata = {
-  title: "2028 사관반 모집 — 겨울방학부터 사관학교·경찰대 준비 | T사관",
-  description:
-    "이번 겨울방학부터 시작하는 2028 사관반. 육사·해사·공사·국간사·경찰대반으로 나눠 매일 학습량을 겨루고, 멘토 선생님이 플래너·모의고사·생기부를 관리합니다.",
+  // title·description 은 캠페인이 바뀌어도 "T사관이 무엇인가"(엔티티 문장)를 유지한다 — AI 검색이 홈을 대표 설명으로 쓴다.
+  title: "T사관 — 사관학교·경찰대 준비 플랫폼 | 1차 기출 채점·모의고사·사관반·합격생 멘토링",
+  description: `${ENTITY_SENTENCE} 2028 겨울방학 사관반 ${BAN_STARTS_TEXT}.`,
   alternates: { canonical: abs("/") },
   openGraph: {
     url: abs("/"),
-    title: "2028 사관반 모집 — 겨울방학부터 시작 | T사관",
+    title: "T사관 — 2028 사관반 12월 28일 개강 | 사관학교·경찰대 준비",
     description:
       "육사·해사·공사·국간사·경찰대반. 매일 학습 경쟁, 멘토 플래너 검사, 사관 모의고사, 생기부 관리.",
   },
@@ -40,7 +41,7 @@ const BAN_PILLARS = [
 ]
 const BAN_FLOW = [
   { when: "지금", title: "사관반 신청", body: "목표 학교 반을 고릅니다." },
-  { when: "방학 시작 전", title: "겨울방학 계획 수립", body: "멘토와 방학 전체 분량을 정합니다." },
+  { when: "12/28 · 1/4", title: "개강 · 겨울방학 계획 수립", body: "멘토와 방학 전체 분량을 정합니다." },
   { when: "겨울방학", title: "매일 경쟁 · 주간 검사", body: "플랜 → 기록 → 비교 → 주 1회 검사." },
   { when: "방학 중", title: "사관 모의고사", body: "1차 형식 시험으로 점수 확인." },
   { when: "봄 → 1차", title: "원서접수 · 1차 시험", body: "경찰대 5월, 사관 6월 접수(2027 기준)." },
@@ -50,7 +51,7 @@ export default function HomePage() {
   return <><Navigation /><main className="home-redesign">
     <section className="home-hero">
       <div className="home-hero-copy">
-        <p className="eyebrow"><span />2028학년도 사관학교 · 경찰대 · 사관반 모집 중</p>
+        <p className="eyebrow"><span />2028학년도 사관학교 · 경찰대 · 사관반 12/28 · 1/4 개강</p>
         <h1>2028 사관반,<br /><em>이번 겨울방학부터</em> 시작합니다.</h1>
         <p className="home-lead">육사·해사·공사·국간사·경찰대반으로 나눠 같은 목표의 친구들과 매일 학습량을 겨룹니다.<br className="hidden sm:block" /> 멘토 선생님이 겨울방학 계획과 플래너, 모의고사, 생기부까지 함께 관리합니다.</p>
         <div className="home-actions"><Link className="solid-link" href={BAN_HREF}>사관반 모집 안내 <ArrowRight size={18} /></Link><Link className="quiet-link" href="/promo/start">먼저 모의 1회 무료로 풀어보기 <ArrowUpRight size={17} /></Link></div>
@@ -60,6 +61,10 @@ export default function HomePage() {
         <img className="hero-stage-mascot" src="/mascot/hero-salute.webp" alt="전투복을 입고 경례하는 T사관 거북쌤" width={657} height={1100} />
         <p className="hero-stage-tag"><Snowflake size={15} />충성! 겨울방학 사관반에서 만나요</p>
       </div>
+    </section>
+    <section className="home-tools" id="team" aria-label="운영진과 강사진">
+      <div className="section-heading"><div><p className="eyebrow">WHO WE ARE · 운영진과 강사진</p><h2>20년 사관학교 입시 학원의 경험이 함께합니다.</h2></div><p>아이엔지 사관학원 원장과 사관 수업 7~8년 국영수 강사진,<br />육·해·공사 출신 면접 선생님, 합격생 멘토가 봅니다.</p></div>
+      <div className="tool-grid home-ban-grid">{TEAM.map(m => <Link key={m.role} href="/about" className="home-tool"><div className="tool-top"><span><Users size={24} /></span><ArrowUpRight size={19} /></div><p className="tool-label">{m.role}</p><h3>{m.who}</h3><p>{m.detail}</p></Link>)}</div>
     </section>
     <section className="home-tools home-ban" id="ban">
       <div className="section-heading"><div><p className="eyebrow">WHAT WE DO · 겨울방학 사관반</p><h2>사관반에서 하는 4가지</h2></div><p>혼자 하는 방학 계획은 일주일을 못 갑니다.<br />반과 멘토가 끝까지 붙잡습니다.</p></div>

@@ -15,6 +15,7 @@ import {
   Trophy,
 } from "lucide-react"
 import JsonLd from "@/components/json-ld"
+import { BAN_STARTS_TEXT } from "@/lib/about"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 import "./ban.css"
 
@@ -33,16 +34,16 @@ import "./ban.css"
  *   (국방부 2026-11-18 발표). 2028 시행계획이 나오면 TRACKS·FAQ 문구를 다시 확인한다.
  */
 
-/** 신청 링크(폼·카톡 채널 등). 비어 있으면 신청 버튼 대신 "곧 안내" 문구가 나온다. */
+/** 신청 링크(폼·카톡 채널 등). 비어 있으면 신청 버튼이 허브 공용 상담 요청 창(data-tskool-consult)을 연다. */
 const APPLY_HREF = ""
 /** 확정되면 채운다. 빈 값은 모집 요약에서 빠진다. 예: "2026.12.01 ~ 12.20", "반별 10명", "월 00만원" */
 const RECRUIT_PERIOD = ""
 const RECRUIT_QUOTA = ""
 const RECRUIT_FEE = ""
 
-const TITLE = "겨울방학 사관반 모집 — 육사·해사·공사·국간사·경찰대 준비반 | T사관"
+const TITLE = "2028 겨울방학 사관반 — 12월 28일·1월 4일 개강 | 육사·해사·공사·국간사·경찰대반 | T사관"
 const DESCRIPTION =
-  "사관학교·경찰대를 준비하는 학생들이 한 반에서 매일 플랜을 세우고 서로 경쟁하는 겨울방학 사관반입니다. 멘토 선생님이 방학 계획을 함께 세우고, 플래너를 매주 검사하고, 생기부를 관리합니다. 사관학교 1차 형식 시험으로 점수도 겨룹니다."
+  "사관학교·경찰대를 준비하는 학생들이 한 반에서 매일 플랜을 세우고 서로 경쟁하는 겨울방학 사관반입니다. 멘토 선생님이 방학 계획을 함께 세우고, 플래너를 매주 검사하고, 생기부를 관리합니다. 사관학교 1차 형식 시험으로 점수도 겨룹니다. 1차 개강 2026년 12월 28일, 2차 개강 2027년 1월 4일."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,7 +56,8 @@ const SUMMARY: [string, string][] = (
   [
     ["대상", "2028학년도 사관학교·경찰대 입시 준비생"],
     ["반", "육사 · 해사 · 공사 · 국간사 · 경찰대"],
-    ["기간", "2026 겨울방학"],
+    ["기간", "2026 겨울방학 (2028학년도 대비)"],
+    ["개강", BAN_STARTS_TEXT],
     ["모집", RECRUIT_PERIOD],
     ["정원", RECRUIT_QUOTA],
     ["비용", RECRUIT_FEE],
@@ -187,15 +189,24 @@ const FAQ = [
     q: "신청은 어떻게 하나요?",
     a: APPLY_HREF
       ? "이 페이지의 「사관반 신청하기」 버튼으로 신청합니다."
-      : "신청 방법은 이 페이지의 모집 안내에 곧 올립니다.",
+      : "이 페이지의 「상담 요청하기」 버튼으로 연락처를 남기면 개강일·비용·신청 방법을 안내해 드립니다.",
+  },
+  {
+    q: "언제 개강하나요?",
+    a: `${BAN_STARTS_TEXT}입니다. 반별 세부 일정은 상담 때 안내합니다.`,
   },
 ]
 
 export default function PromoBanPage() {
   const applyHref = APPLY_HREF || "#apply"
-  const applyLabel = APPLY_HREF ? "사관반 신청하기" : "모집 안내 보기"
+  const applyLabel = APPLY_HREF ? "사관반 신청하기" : "상담 요청하기"
   const external = /^https?:/.test(APPLY_HREF)
-  const applyProps = external ? { target: "_blank", rel: "noopener noreferrer" } : {}
+  // 신청 링크가 없으면 허브 공용 상담 창(전화번호 남기기)을 연다. 창 스크립트가 안 뜨면 #apply 로 이동.
+  const applyProps = APPLY_HREF
+    ? external
+      ? { target: "_blank", rel: "noopener noreferrer" }
+      : {}
+    : { "data-tskool-consult": "expert" }
 
   return (
     <>
@@ -215,7 +226,7 @@ export default function PromoBanPage() {
           <div>
             <p className="eyebrow">
               <span />
-              2026 겨울방학 · 사관반 모집
+              2026 겨울방학 · 사관반 모집 · 12/28 · 1/4 개강
             </p>
             <h1>
               이번 겨울방학,
@@ -561,7 +572,12 @@ export default function PromoBanPage() {
                     사관반 신청하기 <ArrowRight size={18} />
                   </a>
                 ) : (
-                  <p className="pmb-apply-note">신청 방법은 곧 이 자리에 안내합니다.</p>
+                  <>
+                    <a className="solid-link" href="#apply" data-tskool-consult="expert">
+                      상담 요청하기 <ArrowRight size={18} />
+                    </a>
+                    <p className="pmb-apply-note">연락처를 남기시면 개강일·비용·신청 방법을 안내해 드립니다.</p>
+                  </>
                 )}
               </div>
               <ul>

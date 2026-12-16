@@ -89,6 +89,8 @@ export default function RootLayout({
         <SiteFooter />
         {/* 거북쌤 안내 데스크 + 전문가 전화 요청 — 허브 공용 창. 번호는 허브에 저장되고 원장님께 문자가 간다 (Hub docs/context/consult-desk.md) */}
         <Script src="https://www.tskool.kr/consult-widget.js" data-app="sakwan" strategy="afterInteractive" />
+        {/* T스쿨 생태계 홈 버튼(거북스쿨·J스쿨·T스쿨) — 머리말에 스스로 붙는다. Hub docs/context/school-brands.md */}
+        <Script src="https://www.tskool.kr/schools/home-button.js" strategy="afterInteractive" />
       </body>
     </html>
   )

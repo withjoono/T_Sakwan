@@ -126,8 +126,6 @@
 .pm-final p { margin: 14px auto 0; max-width: 520px; font-size: 14px; line-height: 1.9; color: #66757f; }
 .pm-final .pm-actions { justify-content: center; }
 
-.pm-footer { border-top: 1px solid #e1e5e5; background: #f1f1ec; padding: 30px 24px; text-align: center; font-size: 11px; line-height: 1.9; color: #7c8993; }
-.pm-footer a { text-decoration: underline; }
 
 @media (max-width: 1100px) {
   .pm-hero { gap: 40px; }

@@ -1,17 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 
 // 허브(거북스쿨) 소유 자산·정책 페이지. geobuk-shared 공용 Footer 와 동일 출처.
 const HUB = "https://www.tskool.kr"
 
 // geobuk-shared 공용 Footer 에서 좌측 "로고" 열은 빼고, 중간(사업자정보+정책) + 우측(소셜)만 옮긴 푸터.
+// 전 페이지 공통 — 루트 layout 에서 한 번만 그린다. 경로별로 숨기거나 하위 layout 에 별도 푸터를 두지 말 것
+// (사업자정보·약관·환불·개인정보처리방침 링크가 빠지는 페이지가 생긴다).
 export function SiteFooter() {
-  const pathname = usePathname()
-  // 프로모(/promo)는 자체 푸터가 있으므로 전역 푸터를 생략(중복 방지).
-  if (pathname.startsWith("/promo")) return null
-
   return (
     <footer className="site-footer border-t border-border bg-background py-10 sm:py-12">
       <div className="mx-auto w-full max-w-5xl px-6">

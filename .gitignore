@@ -30,3 +30,6 @@ next-env.d.ts
 # local reference materials (not source)
 /upload/
 /design/
+
+# 사관 실기 PWA 빌드 부산물 (public/silgi 는 커밋)
+/tools/silgi-pwa/dist/

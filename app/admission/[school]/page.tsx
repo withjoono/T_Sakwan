@@ -196,6 +196,9 @@ export default async function SchoolAdmissionPage({
         <AlertBox tone="warn" title={s.fitness.cutoff} />
         <Table data={s.fitness.table} />
         <Bullets items={s.fitness.notes} />
+        <Link href="/silgi" className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary">
+          {s.short} 체력검정 기록을 말로 남기고 점수·추이 보기 — 사관 실기 앱 →
+        </Link>
       </Section>
 
       <Section id="medical" title="신체검사" lead={s.medical.lead} tone="muted">

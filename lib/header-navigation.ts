@@ -17,6 +17,7 @@ export const preparationGroups: HeaderGroup[] = [
     tool("생기부 관리", "/sanggibu", "학교생활과 진로 준비를 정리합니다."),
     tool("멘토링", "/mentoring", "사관학교·경찰대 준비를 상담합니다."),
     tool("2차면접", "/interview", "지원 동기와 면접 답변을 준비합니다."),
+    tool("체력 실기 기록", "/silgi", "체력검정 기록을 말로 남기고 학교별 점수와 추이를 봅니다."),
   ] },
   { id: "prediction", label: "입시예측", title: "사관학교·경찰대 1차 지원 점검", description: "입력한 성적을 바탕으로 예측 결과를 확인하세요.", guide: { label: "1차 합불예측", href: "/1cha" }, tools: [
     tool("1차 합불예측", "/1cha", "학교별 1차 예측 결과를 확인합니다."),

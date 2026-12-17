@@ -36,6 +36,7 @@ const ENTRIES: Entry[] = [
   { path: "/mock", priority: 0.9, changeFrequency: "weekly" },
   { path: "/mock/past", priority: 0.8, changeFrequency: "monthly" },
   { path: "/interview", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/silgi", priority: 0.8, changeFrequency: "monthly" },
   { path: "/sanggibu", priority: 0.8, changeFrequency: "monthly" },
   { path: "/mentoring", priority: 0.8, changeFrequency: "monthly" },
   { path: "/planner", priority: 0.7, changeFrequency: "monthly" },

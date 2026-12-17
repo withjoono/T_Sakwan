@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardCheck, FileText, ListChecks, ShieldCheck, Snowflake, Swords, Target, Trophy, Users } from "lucide-react"
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardCheck, FileText, ListChecks, Mic, ShieldCheck, Snowflake, Swords, Target, Trophy, Users } from "lucide-react"
 import Navigation from "@/components/navigation"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs } from "@/lib/seo"
@@ -96,6 +96,27 @@ export default function HomePage() {
     </section>
     <section className="home-tools"><div className="section-heading"><div><p className="eyebrow">TOOLS · 사관반이 쓰는 도구</p><h2>지금 바로 써 볼 수 있습니다.</h2></div><p>사관반 학생들이 매일 쓰는 모의고사·채점·플래너를<br />로그인만 하면 먼저 써 볼 수 있습니다.</p></div>
       <div className="tool-grid">{tools.map(t => <Link key={t.href} href={t.href} className="home-tool"><div className="tool-top"><span><t.icon size={24} /></span><ArrowUpRight size={19} /></div><p className="tool-label">{t.label}</p><h3>{t.title}</h3><p>{t.body}</p><strong>{t.action}<ArrowRight size={16} /></strong></Link>)}</div>
+    </section>
+    <section className="home-tools" id="silgi" aria-label="체력검정 실기 기록 앱">
+      <div className="section-heading"><div><p className="eyebrow">NEW · 체력검정 실기 기록 앱</p><h2>체력검정, 말로 기록하고 점수까지.</h2></div><p>“김민수 팔굽혀펴기 45개.” 말하면 목표 학교 배점표로<br />등급·점수·과락을 계산하고 날짜별 추이를 그립니다.</p></div>
+      <div className="grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <ul className="space-y-3 text-[15px] leading-relaxed">
+            {[
+              ["육사 5종목 · 해사 · 공사 · 국간사 · 경찰대", "학교마다 다른 종목과 2027 요강 배점표·과락선으로 바로 채점합니다."],
+              ["날짜별 기록과 추이 그래프", "오래달리기가 몇 초 줄었는지, 만점선까지 얼마 남았는지 한눈에 봅니다."],
+              ["T스쿨 로그인으로 내 기록", "이름 없이 “윗몸일으키기 60개”만 말해도 내 기록으로 쌓입니다."],
+              ["홈 화면에 설치 · 무료", "앱스토어 없이 이 사이트에서 설치하고, 운동장에서 인터넷 없이도 기록합니다."],
+            ].map(([t, b]) => <li key={t} className="flex gap-3"><Mic size={20} className="mt-1 shrink-0 text-primary" aria-hidden="true" /><span><b className="text-foreground">{t}</b><br /><span className="text-muted-foreground">{b}</span></span></li>)}
+          </ul>
+          <div className="home-actions mt-7"><a className="solid-link" href="/silgi/app">실기 앱 열기 <ArrowRight size={18} /></a><Link className="quiet-link" href="/silgi">사용법·학교별 기준 보기 <ArrowUpRight size={17} /></Link></div>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <img src="/images/silgi/record.webp" alt="사관 실기 측정 화면 — 말한 기록을 등급·점수로 확인하는 카드" width={780} height={1560} loading="lazy" className="w-full rounded-3xl border border-border shadow-lg" />
+          <img src="/images/silgi/trend.webp" alt="사관 실기 기록 추이 화면 — 총점과 오래달리기 기록이 날짜별로 좋아지는 그래프" width={780} height={1500} loading="lazy" className="mt-10 w-full rounded-3xl border border-border shadow-lg" />
+          <p className="col-span-2 text-center text-xs text-muted-foreground">실제 앱 화면 · 예시 기록</p>
+        </div>
+      </div>
     </section>
     <section id="schools" className="home-school-section"><div className="section-heading"><div><p className="eyebrow">FIND YOUR SCHOOL</p><h2>같은 꿈, 다른 준비.</h2></div><Link href="/admission">5개 학교 비교하기 <ArrowUpRight size={17} /></Link></div>
       <div className="school-grid">{SCHOOL_LIST.map((s,i) => <article key={s.slug} className="school-card" data-school={s.slug}><img className="school-card-photo" src={`/schools/${s.slug}.webp`} alt={`${s.name} 전경`} width={640} height={400} loading="lazy" /><div className="school-card-top"><span className="school-code">{SCHOOL_CODES[s.slug]}</span><span>0{i+1}</span></div><h3>{s.name}</h3><p>{s.quotaTotal}</p><div className="school-card-detail">{s.distinctive}</div><div className="school-card-links"><Link href={`/admission/${s.slug}`}>전형안내 <ArrowUpRight size={15} /></Link><Link href={`/class/${s.slug}`}>{s.short}반 보기</Link></div></article>)}</div>

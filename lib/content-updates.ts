@@ -1,6 +1,7 @@
 /** 실제 콘텐츠 변경 이력 기준. 빌드 시점에 날짜를 만들지 않는다. */
 export const CONTENT_UPDATES: Record<string, string> = {
-  "/": "2026-12-16",
+  "/": "2026-12-18",
+  "/silgi": "2026-12-18",
   "/about": "2026-12-16",
   "/promo": "2026-12-16",
   "/promo/start": "2026-11-11",
@@ -15,15 +16,15 @@ export const CONTENT_UPDATES: Record<string, string> = {
   "/sanggibu": "2026-12-16",
   "/mentoring": "2026-12-16",
   "/planner": "2026-12-16",
-  "/admission": "2026-09-20",
+  "/admission": "2026-12-18",
   "/class/army": "2026-09-18",
   "/class/airforce": "2026-09-18",
   "/class/navy": "2026-09-18",
   "/class/nursing": "2026-09-18",
   "/class/police": "2026-09-18",
-  "/admission/army": "2026-09-18",
-  "/admission/airforce": "2026-09-18",
-  "/admission/navy": "2026-09-18",
-  "/admission/nursing": "2026-09-18",
-  "/admission/police": "2026-09-18"
+  "/admission/army": "2026-12-18",
+  "/admission/airforce": "2026-12-18",
+  "/admission/navy": "2026-12-18",
+  "/admission/nursing": "2026-12-18",
+  "/admission/police": "2026-12-18"
 }

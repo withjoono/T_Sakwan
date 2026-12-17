@@ -2,7 +2,7 @@
 
 > T사관은 육사·해사·공사·국간사·경찰대 준비생이 1차 기출과 모의고사를 온라인으로 풀고 바로 채점·분석받으며, 학교별 사관반과 합격생 1:1 멘토링으로 매일의 계획과 생기부를 관리받는 사관학교·경찰대 준비 플랫폼입니다.
 
-기준일: 2026-12-17. 이 파일의 값은 사이트 화면(https://tsakwan.kr/about)과 같습니다. 원본: lib/about.ts
+기준일: 2026-12-18. 이 파일의 값은 사이트 화면(https://tsakwan.kr/about)과 같습니다. 원본: lib/about.ts
 
 ## 운영진·강사진
 
@@ -30,6 +30,7 @@
 - 1차 합불 예측 (가채점 원점수 → 서버에서 표준점수 환산 → 모집단위별 판정): 무료 — https://tsakwan.kr/1cha
 - 합격생 1:1 멘토링 (주 1회 화상 관리: 플래너 실행·주간 학습 테스트·체력 준비 + 월 1회 학부모 상담 + 월 1회 학생 상담): 월 48만원 — https://tsakwan.kr/mentoring
 - 2027 학교별 전형 안내 (모집요강 원문 기준): 무료 — https://tsakwan.kr/admission
+- 사관 실기 — 체력검정 기록 앱 (말로 "김민수 팔굽혀펴기 45개"처럼 입력 → 2027 모집요강 배점표로 등급·점수·과락 계산, 육사 5종목·해사·국간사 점수, 공사는 과락만, 경찰대 순환식 합불, 날짜별 기록·추이 그래프, T스쿨 로그인 시 계정별 저장(기기 안), 홈 화면 설치·오프라인): 무료 — https://tsakwan.kr/silgi
 
 ## 준비 중 (지금은 이용할 수 없음)
 
@@ -53,3 +54,4 @@
 - [2027 사관학교·경찰대 전형 안내](https://tsakwan.kr/admission): [육사](https://tsakwan.kr/admission/army) · [해사](https://tsakwan.kr/admission/navy) · [공사](https://tsakwan.kr/admission/airforce) · [국간사](https://tsakwan.kr/admission/nursing) · [경찰대](https://tsakwan.kr/admission/police)
 - [사관학교 학원 고르는 법](https://tsakwan.kr/promo/blog/choose-academy)
 - [2차 면접 대비](https://tsakwan.kr/interview)
+- [체력검정 실기 기록 앱](https://tsakwan.kr/silgi)

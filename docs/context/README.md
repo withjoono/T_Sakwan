@@ -19,6 +19,7 @@
 |---|---|
 | `product-direction.md` | 제품 범위(플래너·모고·생기부 변형), AI 에이전트 대시보드 구상, 작업 순서·전환 목표 |
 | `content-strategy.md` | 새 정보·홍보 페이지 — `/admission` 과의 범위 경계, 주제 후보, 시기 |
+| `silgi-app.md` | 체력검정 음성 기록 앱(`/silgi`·`/silgi/app`) — 위치, 로그인·저장 방식, 공사 과락만, 서버 저장 미결 |
 | `../../promo-archive/README.md` | 월별 캠페인(메인·/promo) 교체·보관. 캠페인을 바꾸기 전에 직전 화면을 `scripts/promo-archive.sh save` 로 저장, 내년 같은 달에 `restore` |
 
 ## 입시정보 페이지 (`/admission`) — `docs/admission/`

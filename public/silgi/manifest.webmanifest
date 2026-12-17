@@ -1,0 +1,33 @@
+{
+  "id": "app",
+  "name": "사관 실기 — 체력검정 음성 기록",
+  "short_name": "사관 실기",
+  "description": "사관학교·경찰대 체력검정 기록을 말로 입력하면 2027 모집요강 배점표로 등급과 점수를 바로 계산해 학생별로 저장합니다.",
+  "lang": "ko",
+  "start_url": "app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#203b55",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

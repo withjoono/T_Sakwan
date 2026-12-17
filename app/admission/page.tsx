@@ -183,6 +183,9 @@ export default function AdmissionHubPage() {
         tone="muted"
       >
         <Table data={FITNESS_COMPARE} />
+        <Link href="/silgi" className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary">
+          목표 학교 기준으로 체력 기록을 말로 남기고 추이 보기 — 사관 실기 앱 →
+        </Link>
       </Section>
 
       <Section id="korhist" title="한국사 반영 — 사관학교는 가산점, 경찰대는 감점">

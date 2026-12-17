@@ -4,6 +4,11 @@
  * AI 검색(ChatGPT·Gemini·Google AI 개요)이 학원·서비스를 비교할 때 인용하는 근거는
  * 운영자 경력, 강사진, 개강일, 가격이다. 여기 값은 운영자가 직접 확인해 준 것만 쓴다.
  * - 운영진·강사진: 2026-12-16 운영자 답변
+ * - 국영수 선생님 명단(TEACHERS): 2026-12-17 운영자 지정 — 국어 박다운, 수학 박준혁·박은우, 영어 윤희송
+ *   · 박은우 이력: T논술 강사진 원본(Nonsul teachers/teachers.json)
+ *   · 박준혁 이력: 운영자 드라이브 '이력서' 폴더 메모(박준혁쌤.txt)
+ *   · 박다운·윤희송: 이력 미수령 → 이름·과목만. 이력을 받으면 career 에 추가(지어내지 말 것)
+ *   · 사진: public/teachers/*.webp (360×360). 윤희송 사진 없음 → 이름 첫 글자
  * - 사관반 개강일: 2026-12-16 운영자 답변 (비용·정원은 미정 → 쓰지 않음)
  * - 멘토링 월 48만원: 2026-12-16 운영자 확인(실제 운영 중)
  * - 모의고사 가격: lib/sakwan/mock-products.ts
@@ -29,7 +34,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     role: "국어 · 영어 · 수학",
-    who: "사관학교 대비 수업 7~8년 강사진",
+    who: "국어 박다운 · 수학 박준혁·박은우 · 영어 윤희송 선생님",
     detail: "사관학교 1차 필기(국어·영어·수학) 수업을 7~8년 해 온 선생님들입니다.",
   },
   {
@@ -43,6 +48,44 @@ export const TEAM: TeamMember[] = [
     detail: "지원 학교에 합격한 멘토가 주 1회 화상으로 플래너 실행, 주간 학습 테스트, 체력 준비 상태를 점검합니다.",
   },
 ]
+
+export type Teacher = {
+  key: string
+  name: string
+  subject: "국어" | "수학" | "영어"
+  /** public/ 기준 경로. 없으면 이름 첫 글자로 대신한다 */
+  img?: string
+  /** 학력 등 한 줄 요약 */
+  sub?: string
+  /** 확인된 이력만. 비어 있으면 화면에 이력 칸을 그리지 않는다 */
+  career: string[]
+}
+
+/** 사관학교 1차 국어·수학·영어 강사진 — 과목 순서(국어 → 수학 → 영어)대로 보여 준다 */
+export const TEACHERS: Teacher[] = [
+  { key: "park-daun", name: "박다운", subject: "국어", img: "/teachers/park-daun.webp", career: [] },
+  {
+    key: "park-junhyuk",
+    name: "박준혁",
+    subject: "수학",
+    img: "/teachers/park-junhyuk.webp",
+    career: ["대치 아이엔지 학원 논구술", "대치 페렐만 수학", "박기호논술 수리논술"],
+  },
+  {
+    key: "park-eunwoo",
+    name: "박은우",
+    subject: "수학",
+    img: "/teachers/park-eunwoo.webp",
+    sub: "서강대학교 공과대학 졸업",
+    career: ["현 과학고등학교 수학 · 물리·화학·생명 AP 지도", "현 제시문(수학·과학) 면접 전문 강사"],
+  },
+  { key: "yoon-heesong", name: "윤희송", subject: "영어", career: [] },
+]
+
+/** "국어 박다운, 수학 박준혁·박은우, 영어 윤희송" — 문장·FAQ·llms.txt 용 */
+export const TEACHERS_TEXT = (["국어", "수학", "영어"] as const)
+  .map((s) => `${s} ${TEACHERS.filter((t) => t.subject === s).map((t) => t.name).join("·")}`)
+  .join(", ")
 
 /** 운영사 — components/site-footer.tsx 사업자 정보와 같게 유지 */
 export const COMPANY = {

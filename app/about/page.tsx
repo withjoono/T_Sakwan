@@ -5,7 +5,8 @@ import Navigation from "@/components/navigation"
 import { PageIntro } from "@/components/page-intro"
 import JsonLd from "@/components/json-ld"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { BAN_STARTS, BAN_STARTS_TEXT, COMPANY, ENTITY_SENTENCE, OFFERS, PREPARING, TEAM } from "@/lib/about"
+import { BAN_STARTS, BAN_STARTS_TEXT, COMPANY, ENTITY_SENTENCE, OFFERS, PREPARING, TEACHERS, TEACHERS_TEXT, TEAM } from "@/lib/about"
+import { TeacherCards } from "@/components/teacher-cards"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 
 /*
@@ -15,7 +16,7 @@ import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 
 const TITLE = "T사관 소개 — 운영진·강사진, 서비스와 비용, 2028 사관반 개강일 | T사관"
 const DESCRIPTION =
-  "T사관은 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장과 사관 수업 7~8년 국영수 강사진, 육·해·공사 출신 면접 선생님, 합격생 멘토가 함께하는 사관학교·경찰대 준비 플랫폼입니다. 1차 기출 자동 채점 무료, T사관 모의고사 1회 무료(5회 180,000원), 합격생 1:1 멘토링 월 48만원, 2028 겨울방학 사관반 2026년 12월 28일·2027년 1월 4일 개강."
+  "T사관은 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장과 사관 수업 7~8년 국영수 강사진(국어 박다운, 수학 박준혁·박은우, 영어 윤희송), 육·해·공사 출신 면접 선생님, 합격생 멘토가 함께하는 사관학교·경찰대 준비 플랫폼입니다. 1차 기출 자동 채점 무료, T사관 모의고사 1회 무료(5회 180,000원), 합격생 1:1 멘토링 월 48만원, 2028 겨울방학 사관반 2026년 12월 28일·2027년 1월 4일 개강."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,7 +32,7 @@ const FAQ = [
   },
   {
     q: "누가 가르치고 관리하나요?",
-    a: "국어·영어·수학은 사관학교 대비 수업을 7~8년 해 온 선생님들, 2차 면접은 육군·해군·공군사관학교 출신 선생님이 맡습니다. 1:1 멘토링은 사관학교·경찰대 합격생 멘토가 주 1회 화상으로 관리합니다.",
+    a: `국어·영어·수학은 사관학교 대비 수업을 7~8년 해 온 선생님들(${TEACHERS_TEXT} 선생님), 2차 면접은 육군·해군·공군사관학교 출신 선생님이 맡습니다. 1:1 멘토링은 사관학교·경찰대 합격생 멘토가 주 1회 화상으로 관리합니다.`,
   },
   {
     q: "2028학년도 대비 겨울방학 사관반은 언제 개강하나요?",
@@ -76,8 +77,17 @@ export default function AboutPage() {
             description: ENTITY_SENTENCE,
             inLanguage: "ko-KR",
             about: { "@id": abs("/#organization") },
-            dateModified: "2026-12-16",
+            dateModified: "2026-12-17",
           },
+          ...TEACHERS.map((t) => ({
+            "@type": "Person",
+            "@id": abs(`/about#teacher-${t.key}`),
+            name: t.name,
+            jobTitle: `사관학교·경찰대 1차 ${t.subject} 강사`,
+            worksFor: { "@id": abs("/#organization") },
+            ...(t.img ? { image: abs(t.img) } : {}),
+            ...(t.career.length ? { description: [t.sub, ...t.career].filter(Boolean).join(" · ") } : {}),
+          })),
           {
             "@type": "OfferCatalog",
             "@id": abs("/about#offers"),
@@ -120,6 +130,12 @@ export default function AboutPage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+          <div id="teachers" className="mt-12 scroll-mt-24">
+            <p className="text-sm font-bold text-emerald-700">국어 · 수학 · 영어 강사진</p>
+            <h3 className="mt-1 text-2xl font-bold text-gray-900">사관학교 1차 필기를 맡는 선생님</h3>
+            <p className="mt-2 mb-6 text-gray-600">{TEACHERS_TEXT} 선생님이 사관학교·경찰대 1차 국어·수학·영어를 맡습니다.</p>
+            <TeacherCards />
           </div>
           <p className="mt-6 text-sm text-gray-500">
             서비스 개발·운영: {COMPANY.name} (대표 {COMPANY.ceo}) · {COMPANY.address} · {COMPANY.phone}

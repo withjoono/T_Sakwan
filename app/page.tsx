@@ -5,6 +5,7 @@ import Navigation from "@/components/navigation"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs } from "@/lib/seo"
 import { BAN_STARTS_TEXT, ENTITY_SENTENCE, TEAM } from "@/lib/about"
+import { TeacherStrip } from "@/components/teacher-cards"
 
 export const metadata: Metadata = {
   // title·description 은 캠페인이 바뀌어도 "T사관이 무엇인가"(엔티티 문장)를 유지한다 — AI 검색이 홈을 대표 설명으로 쓴다.
@@ -65,6 +66,7 @@ export default function HomePage() {
     <section className="home-tools" id="team" aria-label="운영진과 강사진">
       <div className="section-heading"><div><p className="eyebrow">WHO WE ARE · 운영진과 강사진</p><h2>20년 사관학교 입시 학원의 경험이 함께합니다.</h2></div><p>아이엔지 사관학원 원장과 사관 수업 7~8년 국영수 강사진,<br />육·해·공사 출신 면접 선생님, 합격생 멘토가 봅니다.</p></div>
       <div className="tool-grid home-ban-grid">{TEAM.map(m => <Link key={m.role} href="/about" className="home-tool"><div className="tool-top"><span><Users size={24} /></span><ArrowUpRight size={19} /></div><p className="tool-label">{m.role}</p><h3>{m.who}</h3><p>{m.detail}</p></Link>)}</div>
+      <TeacherStrip />
     </section>
     <section className="home-tools home-ban" id="ban">
       <div className="section-heading"><div><p className="eyebrow">WHAT WE DO · 겨울방학 사관반</p><h2>사관반에서 하는 4가지</h2></div><p>혼자 하는 방학 계획은 일주일을 못 갑니다.<br />반과 멘토가 끝까지 붙잡습니다.</p></div>

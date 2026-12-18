@@ -1,7 +1,7 @@
 {
 'use strict';
 const C = Core;
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,7 +49,158 @@ function readStore(k) {
 }
 function load() { return readStore(storeKey()) || blank(); }
 let S = load();
-function save() { try { localStorage.setItem(storeKey(), JSON.stringify(S)); } catch (e) { toast('이 기기에 저장하지 못했어요 — 백업 파일로 보관하세요'); } }
+function save(quiet) {
+  try { localStorage.setItem(storeKey(), JSON.stringify(S)); } catch (e) { toast('이 기기에 저장하지 못했어요 — 백업 파일로 보관하세요'); }
+  if (!quiet) Sync.schedule();
+}
+
+// ───────── 계정 저장 (T스쿨 허브 서버 POST /sakwan/silgi/sync)
+// 로그인한 사람이 '계정에 저장'을 눌렀을 때만 올린다. 서버가 아직 없으면(404) 조용히 숨는다.
+// 바뀐 것만 올린다: 지난번에 서버와 맞춘 값(snap)과 지금 값을 비교. 지운 것은 snap 에 있는데 지금 없는 것.
+// 충돌은 서버가 '나중에 고친 것'으로 정한다. 체중·예시 학생은 올리지 않는다.
+const stHash = (x) => JSON.stringify([x.no || 0, x.name, x.school, x.gender, x.id === S.me]);
+const rcHash = (x) => JSON.stringify([x.sid, x.ev, +x.v, x.date, x.heard || '']);
+const Sync = {
+  state: 'off', available: null, remoteCount: 0, timer: null, busy: false, again: false,
+  on() { return Auth.on && !!Auth.user && !!(S.sync && S.sync.on); },
+  schedule(ms) { if (!this.on()) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.run(), ms == null ? 1500 : ms); },
+  async call(body, del) {
+    let tk = null; try { tk = localStorage.getItem('sakwan_token'); } catch (e) {}
+    const r = await fetch(HUB_API + (del ? '/sakwan/silgi' : '/sakwan/silgi/sync'), {
+      method: del ? 'DELETE' : 'POST',
+      headers: Object.assign({ Authorization: 'Bearer ' + tk }, del ? {} : { 'Content-Type': 'application/json' }),
+      body: del ? undefined : JSON.stringify(body),
+    });
+    const err = (code) => Object.assign(new Error(code), { code });
+    if (r.status === 401) throw err('login');
+    if (r.status === 404) throw err('unavailable');
+    if (!r.ok) throw err('error');
+    const b = await r.json();
+    return b && b.data !== undefined ? b.data : b;
+  },
+  fail(e) {
+    this.state = e && e.code === 'login' ? 'login' : e && e.code === 'unavailable' ? 'unavailable' : 'error';
+    if (e && e.code === 'unavailable') this.available = false;
+  },
+  /** 로그인 직후: 서버가 준비됐는지, 계정에 기록이 있는지 본다 (받기만) */
+  async probe() {
+    if (!Auth.on || !Auth.user || this.on() || this.available !== null) return;
+    try { const d = await this.call({ students: [], records: [] }); this.available = true; this.remoteCount = d.records.filter((x) => !x.deleted).length; }
+    catch (e) { this.fail(e); }
+    renderMe(); if (U.tab === 'set') renderSet();
+  },
+  enable() { S.sync = { on: true, asked: true, cursor: null, snap: { s: {}, r: {} } }; save(true); this.available = true; this.run(); },
+  disable() { S.sync = { on: false, asked: true }; save(true); this.state = 'off'; },
+  async run() {
+    if (!this.on()) return;
+    if (this.busy) { this.again = true; return; }
+    if (navigator.onLine === false) { this.state = 'offline'; return; }
+    this.busy = true; this.state = 'busy'; syncLine();
+    const sy = S.sync; sy.snap = sy.snap || { s: {}, r: {} };
+    let changed = false;
+    try {
+      if (!sy.cursor) changed = this.apply(await this.call({ students: [], records: [] }), {}, {}, true) || changed;
+      const now = Date.now(), iso = (t) => new Date(t).toISOString();
+      const sentS = {}, sentR = {}, students = [], records = [];
+      const demo = new Set(S.students.filter((x) => x.demo).map((x) => x.id));
+      S.students.forEach((x) => {
+        if (x.demo) return;
+        const h = stHash(x); if (sy.snap.s[x.id] === h) return;
+        sentS[x.id] = h;
+        students.push({ id: x.id, no: Math.max(0, Math.min(99999, x.no | 0)), name: String(x.name || '-').slice(0, 40), school: x.school, gender: x.gender, is_me: x.id === S.me, deleted: false, updated_at: iso(x.u || x.created || now) });
+      });
+      S.records.forEach((x) => {
+        if (demo.has(x.sid)) return;
+        const h = rcHash(x); if (sy.snap.r[x.id] === h) return;
+        sentR[x.id] = h;
+        const o = { id: x.id, student_id: x.sid, event: x.ev, value: +x.v, date: x.date, deleted: false, updated_at: iso(x.u || x.ts || now) };
+        if (x.heard) o.heard = String(x.heard).slice(0, 200);
+        records.push(o);
+      });
+      const haveS = new Set(S.students.map((x) => x.id)), haveR = new Set(S.records.map((x) => x.id));
+      Object.keys(sy.snap.s).forEach((id) => { if (!haveS.has(id)) { sentS[id] = null; students.push({ id, no: 0, name: '-', school: 'navy', gender: 'M', deleted: true, updated_at: iso(now) }); } });
+      Object.keys(sy.snap.r).forEach((id) => { if (!haveR.has(id)) { sentR[id] = null; records.push({ id, student_id: '-', event: 'run', value: 0, date: '2000-01-01', deleted: true, updated_at: iso(now) }); } });
+      const B = 2500, n = Math.max(1, Math.ceil(students.length / B), Math.ceil(records.length / B));
+      let d = null;
+      for (let i = 0; i < n; i++) {
+        const body = { students: students.slice(i * B, (i + 1) * B), records: records.slice(i * B, (i + 1) * B) };
+        if (sy.cursor) body.since = sy.cursor;
+        d = await this.call(body);
+      }
+      changed = this.apply(d, sentS, sentR, false) || changed;
+      sy.cursor = d.cursor; sy.last = Date.now();
+      this.state = 'ready'; this.available = true;
+    } catch (e) { this.fail(e); }
+    save(true);
+    this.busy = false;
+    if (changed) renderAll(); else { syncLine(); if (U.tab === 'set') renderSet(); }
+    if (this.again) { this.again = false; this.schedule(300); }
+  },
+  /** 서버 응답 반영. 보낸 것은 snap 갱신, 받은 것은 이 기기에서 아직 안 보낸 수정이 없을 때만 덮는다 */
+  apply(d, sentS, sentR, first) {
+    const sy = S.sync; let changed = false;
+    Object.keys(sentS).forEach((id) => { if (sentS[id] === null) delete sy.snap.s[id]; else { const x = stuById(id); if (x && stHash(x) === sentS[id]) sy.snap.s[id] = sentS[id]; } });
+    Object.keys(sentR).forEach((id) => { if (sentR[id] === null) delete sy.snap.r[id]; else { const x = S.records.find((r) => r.id === id); if (x && rcHash(x) === sentR[id]) sy.snap.r[id] = sentR[id]; } });
+    if (first) {
+      // 다른 기기에서 만든 '나'가 계정에 있으면 이 기기의 '나'를 그쪽으로 합친다
+      const srvMe = d.students.find((x) => x.is_me && !x.deleted);
+      if (srvMe && S.me && S.me !== srvMe.id) {
+        const old = S.me;
+        S.records.forEach((r) => { if (r.sid === old) { r.sid = srvMe.id; r.u = Date.now(); } });
+        S.students = S.students.filter((x) => x.id !== old);
+        if (U.stu === old) U.stu = srvMe.id;
+        S.me = srvMe.id; changed = true;
+      }
+    }
+    d.students.forEach((x) => {
+      const loc = stuById(x.id), dirty = loc && stHash(loc) !== sy.snap.s[x.id];
+      if (x.deleted) {
+        if (loc && !dirty) { S.students = S.students.filter((y) => y.id !== x.id); S.records = S.records.filter((r) => r.sid !== x.id); if (S.me === x.id) S.me = null; if (U.stu === x.id) U.stu = null; changed = true; }
+        if (!dirty) delete sy.snap.s[x.id];
+        return;
+      }
+      if (dirty) return;
+      const v = { no: x.no, name: x.name, school: x.school, gender: x.gender, u: Date.parse(x.updated_at) };
+      if (!loc) { S.students.push(Object.assign({ id: x.id }, v)); changed = true; }
+      else { const before = stHash(loc); Object.assign(loc, v); if (before !== stHash(loc)) changed = true; }
+      if (x.is_me && !S.me) { S.me = x.id; if (!U.stu) U.stu = x.id; changed = true; }
+      sy.snap.s[x.id] = stHash(stuById(x.id));
+    });
+    d.records.forEach((x) => {
+      const loc = S.records.find((r) => r.id === x.id), dirty = loc && rcHash(loc) !== sy.snap.r[x.id];
+      if (x.deleted) {
+        if (loc && !dirty) { S.records = S.records.filter((r) => r.id !== x.id); changed = true; }
+        if (!dirty) delete sy.snap.r[x.id];
+        return;
+      }
+      if (dirty) return;
+      const t = Date.parse(x.updated_at);
+      const v = { sid: x.student_id, ev: x.event, v: x.value, date: x.date, heard: x.heard || '', u: t };
+      if (!loc) { S.records.push(Object.assign({ id: x.id, ts: t }, v)); changed = true; }
+      else { const before = rcHash(loc); Object.assign(loc, v); if (before !== rcHash(loc)) changed = true; }
+      sy.snap.r[x.id] = rcHash(S.records.find((r) => r.id === x.id));
+    });
+    S.nextNo = Math.max(S.nextNo || 1, ...S.students.map((x) => (x.no || 0) + 1));
+    return changed;
+  },
+  async wipeServer() {
+    try { await this.call(null, true); if (S.sync) { S.sync.cursor = null; S.sync.snap = { s: {}, r: {} }; } S.sync = { on: false, asked: true }; save(true); this.state = 'off'; toast('계정에 저장된 기록을 지웠어요. 이 기기 기록은 그대로예요'); }
+    catch (e) { this.fail(e); toast(e.code === 'login' ? '다시 로그인한 뒤 지워 주세요' : '지우지 못했어요. 잠시 뒤 다시 해 주세요'); }
+    renderSet();
+  },
+  text() {
+    if (!Auth.on || !Auth.user) return '';
+    if (this.state === 'login') return '로그인이 만료돼 계정 저장이 멈췄어요';
+    if (!this.on()) return '';
+    if (this.state === 'busy') return '계정과 맞추는 중…';
+    if (this.state === 'offline') return '인터넷이 연결되면 계정과 맞춰요';
+    if (this.state === 'error') return '계정과 맞추지 못했어요 — 잠시 뒤 다시 해요';
+    if (this.state === 'unavailable') return '계정 저장을 준비 중이에요 — 이 기기에 저장돼요';
+    const t = S.sync.last ? new Date(S.sync.last) : null;
+    return t ? `계정에 저장됨 · ${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}` : '계정에 저장';
+  },
+};
+function syncLine() { const el = $('#syncLine'); if (!el) return; const t = Sync.text(); el.textContent = t; el.hidden = !t; el.classList.toggle('warn', Sync.state === 'login' || Sync.state === 'error'); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
 const U = { tab: 'rec', date: C.today(), stu: S.me && S.students.some((x) => x.id === S.me) ? S.me : null, ev: null, logDate: null, std: 'navy', det: null, detDate: null, pending: null, last: null, fresh: new Set(), hands: false };
@@ -434,7 +585,7 @@ function cancelPending() {
   clearTimeout(p.timer); U.pending = null; renderPending(); toast('취소했어요');
 }
 function newStudent(o) {
-  const s = { id: uid(), no: S.nextNo++, name: o.name, school: o.school || S.settings.defSchool, gender: o.gender || S.settings.defGender, created: Date.now() };
+  const s = { id: uid(), no: S.nextNo++, name: o.name, school: o.school || S.settings.defSchool, gender: o.gender || S.settings.defGender, created: Date.now(), u: Date.now() };
   if (o.weight) s.weight = o.weight;
   if (o.demo) s.demo = true;
   S.students.push(s);
@@ -452,7 +603,7 @@ function commit() {
       if (!made[e.newName]) { const ex = S.students.find((s) => s.name === e.newName); const s = ex || newStudent({ name: e.newName, school: e.school, gender: e.gender }); if (!ex) batch.stus.push(s.id); made[e.newName] = s.id; }
       sid = made[e.newName];
     }
-    const r = { id: uid(), sid, ev: e.ev, v: e.v, date: p.date || U.date, ts: Date.now(), heard: p.text };
+    const r = { id: uid(), sid, ev: e.ev, v: e.v, date: p.date || U.date, ts: Date.now(), u: Date.now(), heard: p.text };
     if (e.kg) r.kg = e.kg;
     S.records.push(r); batch.recs.push(r.id);
     U.stu = sid; U.ev = e.ev;
@@ -482,7 +633,7 @@ function renderCtx() {
   $('#ctxEv').classList.toggle('on', !!U.ev);
 }
 function renderRec() {
-  renderCtx(); renderMe();
+  renderCtx(); renderMe(); syncLine();
   $('#recDate').value = U.date;
   const isToday = U.date === C.today();
   $('#recTitle').textContent = isToday ? '오늘 기록' : fmtDate(U.date) + ' 기록';
@@ -555,12 +706,12 @@ function editRecord(id) {
       const ev = $('#erEv', box).value;
       const pv = C.parseValue(ev, C.clean($('#erV', box).value), s);
       if (pv.v == null || isNaN(pv.v)) { toast('기록을 읽지 못했어요'); return; }
-      r.ev = ev; r.v = pv.v; r.date = $('#erD', box).value || r.date; r.edited = Date.now();
+      r.ev = ev; r.v = pv.v; r.date = $('#erD', box).value || r.date; r.edited = r.u = Date.now();
       save(); closeSheet(); renderAll(); toast('고쳤어요');
     };
     $('#erDel', box).onclick = () => {
       const idx = S.records.indexOf(r); S.records.splice(idx, 1); save(); closeSheet(); renderAll();
-      toast('삭제했어요', '되돌리기', () => { S.records.splice(idx, 0, r); save(); renderAll(); });
+      toast('삭제했어요', '되돌리기', () => { r.u = Date.now(); S.records.splice(idx, 0, r); save(); renderAll(); });
     };
   });
 }
@@ -675,7 +826,7 @@ function editStudent(s) {
       e.preventDefault();
       const nm = $('#esName', box).value.trim().replace(/\s+/g, '');
       if (!nm) return toast('이름을 넣어 주세요');
-      s.name = nm; s.no = +$('#esNo', box).value || s.no; s.gender = $('#esG', box).value; s.school = $('#esS', box).value;
+      s.name = nm; s.no = +$('#esNo', box).value || s.no; s.gender = $('#esG', box).value; s.school = $('#esS', box).value; s.u = Date.now();
       const w = +$('#esW', box).value; if (w) s.weight = w; else delete s.weight;
       save(); closeSheet(); renderAll(); toast('저장했어요');
     };
@@ -782,6 +933,27 @@ function renderSet() {
   const da = $('#demoAdd'); if (da) da.onclick = loadDemo;
   const dd = $('#demoDel'); if (dd) dd.onclick = () => { const ids = S.students.filter((s) => s.demo).map((s) => s.id); S.students = S.students.filter((s) => !s.demo); S.records = S.records.filter((r) => ids.indexOf(r.sid) < 0); if (ids.indexOf(U.stu) >= 0) U.stu = null; save(); renderAll(); toast('예시를 지웠어요'); };
   $('#ver').textContent = '버전 ' + VERSION + (IN_ART ? ' · 체험 화면' : '');
+  renderSyncCard();
+}
+function renderSyncCard() {
+  const c = $('#syncCard'); if (!c) return;
+  c.hidden = !Auth.on;
+  if (!Auth.on) return;
+  let h;
+  if (!Auth.user) h = `<p style="margin:0">T스쿨 계정으로 <a href="${esc(Auth.loginUrl())}" class="good">로그인</a>하면 기록을 계정에 저장해 다른 기기에서도 볼 수 있어요.</p>`;
+  else if (Sync.available === false || Sync.state === 'unavailable') h = '<p style="margin:0">계정 저장 기능을 준비 중이에요. 지금은 이 기기에 저장돼요.</p>';
+  else if (Sync.state === 'login') h = `<p style="margin:0">로그인이 만료됐어요. <a href="${esc(Auth.loginUrl())}" class="good">다시 로그인</a>하면 이어서 맞춰요.</p>`;
+  else if (Sync.on()) h = `<p style="margin:0">켜짐 — ${esc(Sync.text())}</p><div class="row"><button class="btn small" type="button" id="syNow">지금 맞추기</button><button class="btn small" type="button" id="syOff">끄기</button></div><div><button class="btn small danger" type="button" id="syWipe">계정에 저장된 기록 지우기</button></div>`;
+  else h = `<p style="margin:0">꺼짐 — 기록이 이 기기에만 있어요. 켜면 다른 휴대폰·PC에서 로그인해도 같은 기록이 보여요(체중은 이 기기에만).</p><div class="row"><button class="btn small primary" type="button" id="syOn">계정에 저장 켜기</button></div>`;
+  $('#syncBody').innerHTML = h;
+  const on = $('#syOn'); if (on) on.onclick = () => { Sync.enable(); renderSyncCard(); };
+  const now = $('#syNow'); if (now) now.onclick = () => { Sync.run().then(renderSyncCard); };
+  const off = $('#syOff'); if (off) off.onclick = () => { Sync.disable(); renderSyncCard(); toast('계정 저장을 껐어요. 계정의 기록은 남아 있어요'); };
+  const wp = $('#syWipe'); if (wp) wp.onclick = (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '계정 기록을 지울까요? 한 번 더 누르세요 (이 기기 기록은 남아요)'; return; }
+    Sync.wipeServer();
+  };
 }
 $('#setSchool').addEventListener('change', (e) => { S.settings.defSchool = e.target.value; save(); });
 $('#setGender').addEventListener('change', (e) => { S.settings.defGender = e.target.value; save(); });
@@ -790,7 +962,7 @@ $('#setSpeak').addEventListener('change', (e) => { S.settings.speak = e.target.c
 $('#btnWipe').addEventListener('click', (e) => {
   const b = e.currentTarget;
   if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '정말 모두 지울까요? 한 번 더 누르면 지워져요'; setTimeout(() => { b.dataset.sure = ''; b.textContent = '모든 기록 지우기'; }, 5000); return; }
-  const keep = S.settings; S = blank(); S.settings = keep; S.meSkip = false; U.stu = null; U.ev = null; U.last = null; save(); renderAll(); toast('모두 지웠어요');
+  const keep = S.settings, sync = S.sync; S = blank(); S.settings = keep; S.meSkip = false; if (sync) S.sync = sync; U.stu = null; U.ev = null; U.last = null; save(); renderAll(); toast('모두 지웠어요');
   b.dataset.sure = ''; b.textContent = '모든 기록 지우기';
 });
 
@@ -895,7 +1067,9 @@ function renderAcct() {
 function switchStore() {
   S = load();
   U.stu = S.me && stuById(S.me) ? S.me : null; U.last = null; U.pending = null; U.offer = null;
+  Sync.state = 'off'; Sync.available = null; Sync.remoteCount = 0;
   renderAcct(); renderPending(); renderAll();
+  if (Sync.on()) Sync.run(); else Sync.probe();
 }
 function renderMe() {
   const el = $('#meCard'); if (!el) return;
@@ -905,7 +1079,15 @@ function renderMe() {
     h += `<div class="card mecard"><h3>로그인 전 기록이 있어요</h3><p>이 기기에 로그인하지 않고 남긴 학생 ${g.students.length}명 · 기록 ${g.records.length}건이 있어요. 내 계정 기록에 합칠까요?</p>
       <div class="row"><button class="btn primary" type="button" id="ofYes">내 계정으로 합치기</button><button class="btn" type="button" id="ofNo">그대로 두기</button></div></div>`;
   }
-  if (Auth.on && Auth.user && !S.me && !S.meSkip) {
+  if (Auth.on && Auth.user && Sync.available === true && !(S.sync && S.sync.asked)) {
+    h += `<div class="card mecard"><h3>기록을 내 T스쿨 계정에도 저장할까요?</h3><p>다른 휴대폰·PC에서 로그인해도 같은 기록이 보이고, 기기를 바꿔도 남아요.${Sync.remoteCount ? ` 계정에 이미 기록 ${Sync.remoteCount}건이 있어요 — 이 기기 기록과 합쳐요.` : ''}</p>
+      <p class="mute" style="font-size:13px">측정한 학생 이름과 기록이 계정에 저장돼요. 체중은 이 기기에만 둬요. 설정에서 언제든 끄거나 계정 기록을 지울 수 있어요.</p>
+      <div class="row"><button class="btn primary grow" type="button" id="syYes">계정에 저장</button><button class="btn" type="button" id="syNo">이 기기에만</button></div></div>`;
+  }
+  if (Auth.on && Auth.user && Sync.state === 'login') {
+    h += `<p class="loginline">로그인이 만료돼 계정 저장이 멈췄어요. <a href="${esc(Auth.loginUrl())}">다시 로그인</a>하면 이어서 맞춰요. 기록은 이 기기에 그대로 있어요.</p>`;
+  }
+  if (Auth.on && Auth.user && !S.me && !S.meSkip && !(Sync.available === true && !(S.sync && S.sync.asked))) {
     h += `<div class="card mecard"><h3>내 기록으로 쓰기</h3><p>목표 학교와 성별을 고르면 이름을 말하지 않아도 <q>팔굽혀펴기 45개</q>만으로 ${esc(Auth.user.userName || '내')} 기록이 날짜별로 쌓여요.</p>
       <div class="addform two" style="margin:0"><label class="f">목표 학교<select id="meSchool">${schoolOptions(S.settings.defSchool)}</select></label><label class="f">성별<select id="meGender"><option value="M">남</option><option value="F">여</option></select></label></div>
       <div class="row"><button class="btn primary grow" type="button" id="meGo">내 기록 시작</button><button class="btn" type="button" id="meSkip">여러 학생을 잴게요</button></div></div>`;
@@ -922,16 +1104,19 @@ function renderMe() {
       const ex = S.students.find((x) => x.name === name);
       const me = ex || newStudent({ name, school: $('#meSchool').value, gender: $('#meGender').value });
       if (ex) { ex.school = $('#meSchool').value; ex.gender = $('#meGender').value; }
+      me.u = Date.now();
       S.me = me.id; U.stu = me.id; save(); renderAll(); toast('이제 말하면 내 기록으로 저장돼요');
     };
   }
   const sk = $('#meSkip'); if (sk) sk.onclick = () => { S.meSkip = true; save(); renderMe(); };
+  const syY = $('#syYes'); if (syY) syY.onclick = () => { Sync.enable(); renderMe(); toast('계정에 저장할게요'); };
+  const syN = $('#syNo'); if (syN) syN.onclick = () => { Sync.disable(); renderMe(); };
 }
 $('#btnAcct').addEventListener('click', () => {
   if (!Auth.user) { location.href = Auth.loginUrl(); return; }
   const me = S.me && stuById(S.me);
   openSheet('내 계정', `<p style="margin:0 0 8px"><b>${esc(Auth.user.userName || '')}</b>님 T스쿨 계정으로 기록하고 있어요.</p>
-    <p class="mute" style="margin:0 0 12px;font-size:14px">기록은 이 기기에 계정별로 따로 저장돼요. 다른 기기로 옮길 때는 설정 → 백업 파일을 쓰세요.${me ? ` 내 기록: ${esc(me.name)} · ${esc(SC[me.school].short)}` : ''}</p>
+    <p class="mute" style="margin:0 0 12px;font-size:14px">${Sync.on() ? '기록이 이 기기와 T스쿨 계정에 함께 저장돼 다른 기기에서도 보여요.' : '기록은 이 기기에 계정별로 따로 저장돼요. 다른 기기에서도 보려면 설정 → 계정에 저장을 켜세요.'}${me ? ` 내 기록: ${esc(me.name)} · ${esc(SC[me.school].short)}` : ''}</p>
     <div class="row">${me ? '<button class="btn" type="button" id="aMe">내 기록 보기</button>' : ''}<button class="btn" type="button" id="aOut">로그아웃</button></div>`, (box) => {
     const am = $('#aMe', box); if (am) am.onclick = () => { closeSheet(); openDetail(me.id); };
     $('#aOut', box).onclick = () => { Auth.logout(); closeSheet(); switchStore(); toast('로그아웃했어요'); };
@@ -956,6 +1141,8 @@ Voice.init();
 ui.mic(false);
 renderAcct();
 go('rec');
-ssoReturn();
+ssoReturn().then(() => { if (Sync.on()) Sync.run(); else Sync.probe(); });
+window.addEventListener('online', () => Sync.schedule(300));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') Sync.schedule(300); });
 $('#help').open = !S.records.length;
 }

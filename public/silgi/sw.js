@@ -1,5 +1,5 @@
 /* 사관 실기 — 오프라인 캐시. 버전을 올리면 새 화면이 받아진다. */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const CACHE = 'sakwan-silgi-' + VERSION;
 const FONTS = 'sakwan-silgi-fonts';
 const START = 'app'; // 앱 첫 화면 주소 (이 파일 기준 상대 경로)

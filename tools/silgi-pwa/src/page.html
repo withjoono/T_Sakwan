@@ -180,6 +180,8 @@ td.r,th.r{text-align:right}
 .mecard p{margin:0}
 .mecard q{font-weight:700;color:var(--nink)}
 .loginline{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.syncline{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.syncline.warn{color:var(--red)}
 .loginline a{color:var(--nink);font-weight:700}
 .pdate{margin:0;padding:8px 16px;background:var(--hi);color:var(--nink);font-weight:700;font-size:14px}
 
@@ -228,6 +230,7 @@ td.r,th.r{text-align:right}
   <div class="rec">
     <div class="side">
       <div id="meCard"></div>
+      <p id="syncLine" class="syncline" hidden></p>
       <div class="ctx">
         <label class="date" for="recDate">측정일 <input type="date" id="recDate"></label>
         <button class="chip" id="ctxStu" type="button"><small>학생</small><b id="ctxStuT">말하면 정해져요</b></button>
@@ -316,6 +319,7 @@ td.r,th.r{text-align:right}
       <label class="f">알아들은 뒤 자동 저장<select id="setDelay"><option value="0">바로 저장</option><option value="2">2초 뒤</option><option value="3">3초 뒤</option><option value="5">5초 뒤</option><option value="-1">저장 버튼을 누를 때만</option></select></label>
       <label class="toggle"><input type="checkbox" id="setSpeak"> 알아들은 내용 소리로 읽어주기</label>
     </div>
+    <div class="card" id="syncCard" hidden><h3>계정에 저장</h3><div id="syncBody"></div></div>
     <div class="card" id="installCard"><h3>홈 화면에 설치</h3><div id="installBody"></div></div>
     <div class="card"><h3>데이터</h3>
       <p class="mute" style="margin:0;font-size:14px" id="dataInfo"></p>

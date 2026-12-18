@@ -2,12 +2,12 @@
 const fs = require('fs');
 const path = require('path');
 const R = (p) => fs.readFileSync(path.join(__dirname, p), 'utf8');
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 const mascot = 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, 'assets/mascot-144.webp')).toString('base64');
 const page = R('src/page.html').replace('{{MASCOT}}', mascot);
 const core = R('src/core.js');
-const app = R('src/app.js').replace("const VERSION = '1.1.0';", `const VERSION = '${VERSION}';`);
+const app = R('src/app.js').replace("const VERSION = '1.2.0';", `const VERSION = '${VERSION}';`);
 const scripts = `<script>\n${core}\n</script>\n<script>\n${app}\n</script>`;
 const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">';
 const desc = '사관학교·경찰대 체력검정 기록을 말로 입력하면 2027 모집요강 배점표로 등급과 점수를 바로 계산해 학생별로 저장합니다.';

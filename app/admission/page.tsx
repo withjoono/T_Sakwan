@@ -1,4 +1,5 @@
 import { GuideToc } from "./guide-toc"
+import { RESULT_YEARS } from "@/lib/admission/results"
 import type { Metadata } from "next"
 import Link from "next/link"
 import JsonLd from "@/components/json-ld"
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
 const TOC = [
   { id: "same-day", label: "8월 1일 동시 시험과 접수 시기" },
   { id: "schools", label: "대학별 페이지 5개" },
+  { id: "results", label: "학년도별 경쟁률·입시 결과" },
   { id: "quota", label: "모집인원·전형 구조 비교" },
   { id: "exam", label: "1차 필기 구조 — 사관 vs 경찰대" },
   { id: "record", label: "내신 영향력 비교" },
@@ -133,6 +135,21 @@ export default function AdmissionHubPage() {
                 원서접수 {s.applyPeriod.split(" / ").map((p) => p.replaceAll("2026.", "")).join(" / ")} · 1차{" "}
                 {s.examDate.replace("2026.", "")}
               </p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="results"
+        title="학년도별 경쟁률·입시 결과"
+        lead="2026학년도 사관학교 4곳 평균 33.1대1(국간사 40.3대1 최고), 2027학년도 경찰대 91.6대1. 2027학년도 사관학교 경쟁률은 아직 공개되지 않았습니다."
+      >
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admission/results" className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary">연도별 비교 →</Link>
+          {RESULT_YEARS.map((y) => (
+            <Link key={y} href={`/admission/results/${y}`} className="rounded-xl border px-4 py-3 text-sm font-semibold text-foreground hover:bg-secondary">
+              {y}학년도 입시 결과
             </Link>
           ))}
         </div>

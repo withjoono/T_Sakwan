@@ -1,5 +1,6 @@
 import { CONTENT_UPDATES } from "@/lib/content-updates"
 import { BLOG_POSTS } from "@/lib/blog-posts"
+import { RESULT_YEARS } from "@/lib/admission/results"
 import type { MetadataRoute } from "next"
 import { abs } from "@/lib/seo"
 
@@ -52,6 +53,13 @@ const ENTRIES: Entry[] = [
   ...ADMISSION_SLUGS.map((slug) => ({
     path: `/admission/${slug}`,
     priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
+  // 학년도별 입시 결과 — 허브 + 학년도 페이지 (lib/admission/results.ts)
+  { path: "/admission/results", priority: 0.8, changeFrequency: "monthly" },
+  ...RESULT_YEARS.map((y) => ({
+    path: `/admission/results/${y}`,
+    priority: 0.7,
     changeFrequency: "monthly" as const,
   })),
 ]

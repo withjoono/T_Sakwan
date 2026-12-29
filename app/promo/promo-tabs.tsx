@@ -6,6 +6,7 @@ import { BookOpenCheck, Gift, Newspaper, Snowflake, Sparkles, Swords } from "luc
 
 const TABS = [
   { href: "/promo", label: "서비스 소개", icon: Sparkles },
+  { href: "/promo/mock", label: "무료 모의고사", icon: Gift },
   { href: "/promo/start", label: "2028 시작 이벤트", icon: Gift },
   { href: "/promo/ban", label: "사관반 모집", icon: Swords },
   { href: "/promo/winter", label: "겨울방학 플랜", icon: Snowflake },

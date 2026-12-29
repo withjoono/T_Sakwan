@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { FREE_MOCK_DATES, FREE_MOCK_TITLE } from "@/lib/about"
 import Navigation from "@/components/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -64,12 +65,12 @@ export default function TsagwanMockPage() {
     <div className="min-h-screen bg-white">
       <Navigation />
 
-      {/* 2026-11 캠페인 — 1회 무료 개방 (FREE_ROUNDS) */}
+      {/* 2026-12 공지 — 2028 사관학교 모의고사 1·2·3회 무료 (lib/about.ts FREE_MOCKS) */}
       <Link
-        href="/promo/start"
+        href="/promo/mock"
         className="flex items-center justify-center gap-2 bg-[#aa624c] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#95533f]"
       >
-        🎁 기말고사 끝나면 바로 2028 준비 — 1회는 결제 없이 무료로 응시할 수 있어요
+        🎁 {FREE_MOCK_TITLE} — {FREE_MOCK_DATES}
         <ArrowRight className="h-4 w-4" />
       </Link>
 

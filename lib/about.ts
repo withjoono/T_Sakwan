@@ -203,6 +203,26 @@ export const PRIVACY_FACTS: { fact: string; basis: string }[] = [
   { fact: "본인과 보호자는 언제든지 개인정보 조회·수정과 동의 철회를 요청할 수 있습니다.", basis: "제23조" },
 ]
 
+/** 2028 사관학교 모의고사 무료 회차 — 2026-12-29 운영자 결정: 1·2·3회만 무료, 매달 넷째 주 토요일(4월은 중간고사로 쉼) */
+export const FREE_MOCKS = [
+  { round: 1, iso: "2027-01-23", text: "1월 23일(토)" },
+  { round: 2, iso: "2027-02-27", text: "2월 27일(토)" },
+  { round: 3, iso: "2027-03-27", text: "3월 27일(토)" },
+]
+export const FREE_MOCK_TITLE = "2028 사관학교 모의고사 1·2·3회 무료"
+export const FREE_MOCK_DATES = FREE_MOCKS.map((m) => `${m.round}회 ${m.text}`).join(" · ")
+export const FREE_MOCK_DETAIL =
+  "매달 넷째 주 토요일에 국어·영어·수학을 봅니다. 수학은 2028학년도 수능 수학 범위(대수·미적분Ⅰ·확률과 통계)에 맞춰 미적분·기하 문항을 뺀 30문항입니다. 세 번 모두 무료이며 자동 채점 점수와 응시자 전체 중 순위를 드립니다. 사관반·1:1 멘토링 회원은 반 친구들과 모의고사 점수·학습량·체력 실기 기록을 겨루고, 해설·오답 분석·멘토 결과 리뷰를 받습니다. 응시 방법은 시험 전에 이 사이트에서 안내합니다."
+
+/** 사관반·멘토링 회원 월례 모의고사 — 무료 3회 + 4월(중간고사) 쉬고 5·6·7월 넷째 주 토요일 (2026-12-29 운영자 결정) */
+export const MEMBER_MOCKS = [
+  ...FREE_MOCKS.map((m) => ({ ...m, free: true })),
+  { round: 4, iso: "2027-05-22", text: "5월 22일(토)", free: false },
+  { round: 5, iso: "2027-06-26", text: "6월 26일(토)", free: false },
+  { round: 6, iso: "2027-07-24", text: "7월 24일(토)", free: false },
+]
+export const MEMBER_MOCK_EXTRA = MEMBER_MOCKS.filter((m) => !m.free).map((m) => m.text).join(" · ")
+
 export type BanStart = { label: string; iso: string; text: string }
 
 /** 2028학년도 대비 겨울방학 사관반 개강일 */
@@ -283,6 +303,13 @@ export type Offer = {
 
 /** 지금 실제로 이용할 수 있는 것만. 준비 중인 기능은 PREPARING 으로 따로 둔다. */
 export const OFFERS: Offer[] = [
+  {
+    name: "2028 사관학교 모의고사 1·2·3회 (무료)",
+    what: `${FREE_MOCK_DATES}. ${FREE_MOCK_DETAIL}`,
+    price: "무료",
+    priceValue: "0",
+    href: "/mock/tsagwan",
+  },
   {
     name: "사관학교 1차 기출 온라인 응시·OMR 자동 채점",
     what: "2022~2026학년도 5개년 국어·영어·수학 기출을 실제 정답표·배점표로 채점하고 과목별 결과와 오답을 보여 줍니다.",

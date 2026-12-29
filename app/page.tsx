@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardCheck
 import Navigation from "@/components/navigation"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs } from "@/lib/seo"
-import { BAN_STARTS_TEXT, ENTITY_SENTENCE, TEAM } from "@/lib/about"
+import { BAN_STARTS_TEXT, ENTITY_SENTENCE, FREE_MOCKS, TEAM } from "@/lib/about"
 import { TeacherStrip } from "@/components/teacher-cards"
 
 export const metadata: Metadata = {
@@ -62,6 +62,10 @@ export default function HomePage() {
         <img className="hero-stage-mascot" src="/mascot/hero-salute.webp" alt="전투복을 입고 경례하는 T사관 거북쌤" width={657} height={1100} />
         <p className="hero-stage-tag"><Snowflake size={15} />충성! 겨울방학 사관반에서 만나요</p>
       </div>
+    </section>
+    <section className="home-tools" id="free-mock" aria-label="무료 모의고사">
+      <div className="section-heading"><div><p className="eyebrow">FREE · 2028 사관학교 모의고사</p><h2>1·2·3회, 세 번 무료로 봅니다.</h2></div><p>매달 넷째 주 토요일. 풀고 답만 입력하면 바로 채점되고,<br />오답과 분석이 T사관에 쌓입니다.</p></div>
+      <div className="tool-grid">{FREE_MOCKS.map(m => <Link key={m.round} href="/promo/mock" className="home-tool"><div className="tool-top"><span><CalendarDays size={24} /></span><ArrowUpRight size={19} /></div><p className="tool-label">{m.round}회 · 무료</p><h3>{m.text}</h3><p>국어·영어·수학 · 수학은 2028 범위 30문항</p></Link>)}</div>
     </section>
     <section className="home-tools" id="team" aria-label="운영진과 강사진">
       <div className="section-heading"><div><p className="eyebrow">WHO WE ARE · 운영진과 강사진</p><h2>20년 사관학교 입시 학원의 경험이 함께합니다.</h2></div><p>아이엔지 사관학원 원장과 사관 수업 7~8년 국영수 강사진,<br />육·해·공사 출신 면접 선생님, 합격생 멘토가 봅니다.</p></div>

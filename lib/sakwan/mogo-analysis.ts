@@ -26,7 +26,7 @@ import { MOGO_API_URL } from "./mogo"
 
 function getToken(): string {
   if (typeof window === "undefined") return ""
-  return window.localStorage.getItem("accessToken") || ""
+  return (window.localStorage.getItem("sakwan_token") || window.localStorage.getItem("accessToken")) || ""
 }
 
 /**

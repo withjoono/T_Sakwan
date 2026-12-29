@@ -23,7 +23,7 @@ import {
 import JsonLd from "@/components/json-ld"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
-import { BAN_FEE_DETAIL, BAN_STARTS_TEXT, ENTITY_SENTENCE } from "@/lib/about"
+import { BAN_FEE_DETAIL, BAN_STARTS_TEXT, ENTITY_SENTENCE, FREE_MOCK_DATES, FREE_MOCK_DETAIL, FREE_MOCK_TITLE } from "@/lib/about"
 
 /*
  * /promo — T사관 사용자 모집용 서비스 소개 페이지 (2026-10 재작성)
@@ -100,6 +100,10 @@ const TIMELINE = [
 
 const FAQ = [
   {
+    q: "무료 모의고사는 언제 보나요?",
+    a: `${FREE_MOCK_DATES}입니다. ${FREE_MOCK_DETAIL}`,
+  },
+  {
     q: "누가 운영하나요?",
     a: "20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장이 함께 운영합니다. 국어·영어·수학은 사관학교 대비 수업 7~8년 선생님들(국어 박다운, 수학 박준혁·박은우, 영어 윤희송), 2차 면접은 육군·해군·공군사관학교 출신 선생님, 멘토링은 사관학교에 합격한 대학생 멘토가 맡습니다. 국영수 수업은 멘토링과 별도로 주로 주말에 진행합니다. 자세한 내용은 T사관 소개(/about)에 있습니다.",
   },
@@ -134,8 +138,8 @@ export default function PromoPage() {
     <>
       <JsonLd data={graph(breadcrumb([["홈", "/"], ["T사관 서비스 소개", "/promo"]]), faqPage(FAQ))} />
       <main>
-        <Link className="pms-banner" href="/promo/ban">
-          🪖 2028 대비 겨울방학 사관반 모집 중 — 육사 · 해사 · 공사 · 국간사 · 경찰대반 <ArrowRight size={15} />
+        <Link className="pms-banner" href="/promo/mock">
+          🎁 {FREE_MOCK_TITLE} — {FREE_MOCK_DATES} <ArrowRight size={15} />
         </Link>
         {/* ===== HERO ===== */}
         <section className="pm-hero">

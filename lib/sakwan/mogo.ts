@@ -77,7 +77,7 @@ export interface MogoScoreRecord {
  */
 export async function fetchMogoScores(studentId: string | number): Promise<MogoScoreRecord[]> {
   if (typeof window === "undefined") return []
-  const token = window.localStorage.getItem("accessToken") || ""
+  const token = (window.localStorage.getItem("sakwan_token") || window.localStorage.getItem("accessToken")) || ""
   if (!token) return []
 
   try {

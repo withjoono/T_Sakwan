@@ -4,6 +4,7 @@ export const CONTENT_UPDATES: Record<string, string> = {
   "/silgi": "2026-12-29",
   "/about": "2026-12-29",
   "/promo": "2026-12-29",
+  "/promo/mock": "2026-12-29",
   "/promo/start": "2026-12-29",
   "/promo/ban": "2026-12-29",
   "/promo/winter": "2026-11-25",

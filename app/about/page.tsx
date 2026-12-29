@@ -5,11 +5,7 @@ import Navigation from "@/components/navigation"
 import { PageIntro } from "@/components/page-intro"
 import JsonLd from "@/components/json-ld"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import {
-  ACCOUNT_FACTS, ACCURACY, BAN_ACTIVITIES, BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS, BAN_STARTS_TEXT, CLASS_INFO, COMPANY,
-  ENTITY_SENTENCE, HUB_SITE, MOCK_REFUND_RULES, MONTHLY_FEE, OFFERS, POLICY, PREPARING, PRIVACY_FACTS, REFUND_EXAMPLE,
-  REFUND_RULES, TEACHERS, TEACHERS_TEXT, TEAM, TSKOOL_RELATION,
-} from "@/lib/about"
+import { ACCOUNT_FACTS, ACCURACY, BAN_ACTIVITIES, BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS, BAN_STARTS_TEXT, CLASS_INFO, COMPANY, ENTITY_SENTENCE, FREE_MOCK_DATES, FREE_MOCK_DETAIL, HUB_SITE, MOCK_REFUND_RULES, MONTHLY_FEE, OFFERS, POLICY, PREPARING, PRIVACY_FACTS, REFUND_EXAMPLE, REFUND_RULES, TEACHERS, TEACHERS_TEXT, TEAM, TSKOOL_RELATION } from "@/lib/about"
 import { TeacherCards } from "@/components/teacher-cards"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 
@@ -30,6 +26,10 @@ export const metadata: Metadata = {
 }
 
 const FAQ = [
+  {
+    q: "무료 모의고사는 언제 보나요?",
+    a: `${FREE_MOCK_DATES}입니다. ${FREE_MOCK_DETAIL}`,
+  },
   {
     q: "T사관은 학원인가요, 온라인 서비스인가요?",
     a: "온라인 서비스입니다. 사관학교 1차 기출 채점, T사관 모의고사, 성적 분석, 1차 환산점수 계산은 웹에서 바로 쓰고, 합격생 1:1 멘토링은 주 1회 화상으로 진행합니다. 운영에는 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장이 함께합니다.",

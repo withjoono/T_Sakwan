@@ -57,7 +57,7 @@ export interface TsagwanGradeResult {
 function authHeaders(): HeadersInit {
   const h: Record<string, string> = { "Content-Type": "application/json" }
   if (typeof window !== "undefined") {
-    const token = window.localStorage.getItem("accessToken")
+    const token = (window.localStorage.getItem("sakwan_token") || window.localStorage.getItem("accessToken"))
     if (token) h.Authorization = `Bearer ${token}`
   }
   return h

@@ -1,19 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CalendarRange,
-  Check,
-  ClipboardCheck,
-  FileText,
-  Info,
-  ListChecks,
-  Medal,
-  ShieldCheck,
-  Swords,
-  Trophy,
-} from "lucide-react"
+import { ArrowRight, ArrowUpRight, CalendarRange, Check, ClipboardCheck, FileText, Info, ListChecks, Medal, ShieldCheck, Swords, Trophy, Dumbbell } from "lucide-react"
 import JsonLd from "@/components/json-ld"
 import { BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS_TEXT } from "@/lib/about"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
@@ -27,7 +14,7 @@ import "./ban.css"
  *   운영 내용은 사용자가 확인해 준 6가지만 쓴다:
  *   겨울방학 계획 수립 / 매일 플랜 / 반 안에서 매일 경쟁 / 멘토의 주 1회 플래너 검사 /
  *   사관학교 시험 응시·점수 경쟁 / 멘토의 생기부 관리.
- * - 정원·비용·모집 기간·시험 횟수·멘토 이력은 확정 전이다. 아래 상수가 비어 있으면 화면에 나오지 않는다.
+ * - 비용(월 33만원·3개월 단위)·모의고사(월 1회 의무)는 2026-12-29 확정. 정원·모집 기간·멘토 이력은 확정 전이다. 아래 상수가 비어 있으면 화면에 나오지 않는다.
  *   후기·합격 실적·랭킹 수치는 쓰지 않는다.
  * - 화면 그림 3개는 전부 예시다. "예시 화면" 캡션을 지우지 말 것.
  * - 2028학년도 입시는 현행 학교별 선발 기준. 국군사관학교(1+2+1) 체계는 2029학년도 신입생부터
@@ -88,14 +75,20 @@ const PILLARS = [
   {
     icon: ClipboardCheck,
     tag: "주 1회",
-    title: "멘토 선생님이 플래너를 검사합니다",
-    body: "일주일에 한 번, 계획한 것과 실제로 한 것을 멘토가 확인합니다. 밀린 분량과 다음 주 계획을 그 자리에서 정리합니다.",
+    title: "멘토 선생님이 플래너를 검사하고 상담합니다",
+    body: "일주일에 한 번, 계획한 것과 실제로 한 것을 멘토가 확인합니다. 밀린 분량과 다음 주 계획을 그 자리에서 정리하고, 막힌 부분은 상담합니다.",
   },
   {
     icon: Trophy,
-    tag: "방학 중",
-    title: "사관학교 시험을 보고 점수로 겨룹니다",
-    body: "사관학교 1차 형식의 국어·영어·수학 시험을 치릅니다. 점수가 반 안에서 비교되므로, 방학 공부가 시험 점수로 이어지는지 바로 확인됩니다.",
+    tag: "월 1회 · 의무",
+    title: "한 달에 한 번, 모의고사는 꼭 봅니다",
+    body: "사관학교 1차 형식의 국어·영어·수학 모의고사를 매달 한 번 반드시 응시합니다. 점수가 반 안에서 비교되므로, 방학 공부가 시험 점수로 이어지는지 바로 확인됩니다.",
+  },
+  {
+    icon: Dumbbell,
+    tag: "체력 실기",
+    title: "체력 실기 기록도 반 친구들과 비교합니다",
+    body: "체력검정 종목 기록은 T사관 실기 앱에 말로 남기면 목표 학교 배점표로 등급·점수가 계산됩니다. 반 안에서 서로의 기록을 비교하며 체력도 함께 끌어올립니다.",
   },
   {
     icon: FileText,
@@ -141,7 +134,7 @@ const WEEKLY_POINTS = [
   "다음 주 계획을 조정해 방학 전체 계획과 다시 맞춥니다.",
 ]
 const EXAM_POINTS = [
-  "사관학교 1차 시험 형식의 국어·영어·수학을 치릅니다.",
+  "한 달에 한 번, 사관학교 1차 형식의 국어·영어·수학 모의고사를 반드시 치릅니다.",
   "점수를 반 친구들과 비교합니다.",
   "약한 과목은 다음 주 플랜에 바로 반영합니다.",
 ]
@@ -296,7 +289,7 @@ export default function PromoBanPage() {
                   <span />
                   WHAT WE DO
                 </p>
-                <h2 className="pm-h2">사관반에서 겨울방학 동안 하는 여섯 가지</h2>
+                <h2 className="pm-h2">사관반에서 겨울방학 동안 하는 일곱 가지</h2>
                 <p className="pm-lead">
                   계획은 멘토와 세우고, 실행은 친구들과 겨루며, 점검은 매주 받습니다. 방학이 끝날 때 남는 것은 지킨 계획과
                   시험 점수입니다.

@@ -193,9 +193,10 @@ export default function MentoringPage() {
             <div className="bg-gradient-to-br from-emerald-700 to-teal-800 px-8 py-10 text-center text-white">
               <div className="mb-2 text-sm font-semibold text-emerald-100">사관 멘토링 정규 프로그램</div>
               <div className="flex items-end justify-center gap-1">
-                <span className="text-5xl font-black md:text-6xl">48만원</span>
+                <span className="text-5xl font-black md:text-6xl">33만원</span>
                 <span className="mb-2 text-lg font-medium text-emerald-100">/ 월</span>
               </div>
+              <div className="mt-2 text-sm font-semibold text-emerald-100">3개월 단위 등록</div>
             </div>
             <CardContent className="p-8">
               <ul className="space-y-3">
@@ -284,7 +285,7 @@ export default function MentoringPage() {
         <div className="container mx-auto max-w-3xl px-6">
           <h2 className="mb-4 text-3xl font-bold text-white">합격생 멘토가 직접 관리합니다</h2>
           <p className="mb-8 text-lg text-emerald-100">
-            주 1회 정규 멘토링 + 월 1회 상담. 월 48만원, 모든 관리 항목 포함.
+            주 1회 정규 멘토링 + 월 1회 상담. 월 33만원(3개월 단위 등록), 모든 관리 항목 포함.
           </p>
           <a href="#pricing">
             <Button className="rounded-lg bg-amber-500 px-8 py-6 text-lg font-bold text-white hover:bg-amber-600">

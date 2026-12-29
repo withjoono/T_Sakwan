@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { PageIntro } from "@/components/page-intro"
 import Navigation from "@/components/navigation"
-import { TEAM } from "@/lib/about"
+import { COMPANY, REFUND_RULES, TEAM } from "@/lib/about"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -221,6 +221,16 @@ export default function MentoringPage() {
               <p className="mt-3 text-center text-xs text-gray-400">반별 멘토 매칭 후 진행됩니다.</p>
             </CardContent>
           </Card>
+          <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 text-sm leading-relaxed text-gray-700">
+            <h3 className="text-base font-bold text-gray-900">환불과 문의</h3>
+            <p className="mt-2">
+              {REFUND_RULES[0]} 시작한 뒤에는 지난 기간에 따라 계산합니다. 계산 방법과 예시는{" "}
+              <Link href="/about#refund" className="font-bold text-emerald-700 underline">환불 규정</Link>에 있습니다.
+            </p>
+            <p className="mt-2">
+              운영사 {COMPANY.name} · 고객센터 {COMPANY.phones.join(" / ")}
+            </p>
+          </div>
         </div>
       </section>
 

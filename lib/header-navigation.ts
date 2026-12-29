@@ -19,8 +19,8 @@ export const preparationGroups: HeaderGroup[] = [
     tool("2차면접", "/interview", "지원 동기와 면접 답변을 준비합니다."),
     tool("체력 실기 기록", "/silgi", "체력검정 기록을 말로 남기고 학교별 점수와 추이를 봅니다."),
   ] },
-  { id: "prediction", label: "입시예측", title: "사관학교·경찰대 1차 지원 점검", description: "입력한 성적을 바탕으로 예측 결과를 확인하세요.", guide: { label: "1차 합불예측", href: "/1cha" }, tools: [
-    tool("1차 합불예측", "/1cha", "학교별 1차 예측 결과를 확인합니다."),
+  { id: "prediction", label: "입시예측", title: "사관학교·경찰대 1차 지원 점검", description: "가채점 점수를 환산해 내 위치를 확인하세요.", guide: { label: "1차 합불예측", href: "/1cha" }, tools: [
+    tool("1차 합불예측", "/1cha", "가채점 원점수를 표준점수로 바꿔 봅니다."),
     tool("학교별 예측", "/mock/prediction", "모의고사 성적으로 지원 학교를 살펴봅니다."),
   ], note: "예측은 참고 자료이며 최종 합격을 보장하지 않습니다." },
   { id: "admission", label: "입시정보", title: "5개 학교 모집요강 비교", description: "전형 일정·모집인원·필기·체력·면접 기준을 확인하세요.", guide: { label: "전체 비교", href: "/admission" }, tools: [

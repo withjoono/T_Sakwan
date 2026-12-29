@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { COMPANY, POLICY } from "@/lib/about"
 
 // 허브(거북스쿨) 소유 자산·정책 페이지. geobuk-shared 공용 Footer 와 동일 출처.
 const HUB = "https://www.tskool.kr"
@@ -22,16 +23,16 @@ export function SiteFooter() {
           {/* 중간: 사업자 정보 + 정책 링크 */}
           <div className="flex flex-col gap-3 text-center sm:text-left">
             <div className="flex flex-col gap-1 text-xs text-gray-500 sm:text-sm">
-              <span>사업체명 (주)거북스쿨 | 대표 강준호</span>
-              <span>사업자등록번호 772-87-02782 | 연락처 010-2518-7139 / 042-484-3356</span>
-              <span>서울시 성북구 화랑로 211 성북구 기술창업센터 105호</span>
+              <span>사업체명 {COMPANY.name} | 대표 {COMPANY.ceo}</span>
+              <span>사업자등록번호 {COMPANY.bizNo} | 연락처 {COMPANY.phones.join(" / ")}</span>
+              <span>{COMPANY.address}</span>
             </div>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-1 text-sm font-medium sm:justify-start">
               <Link href="/about" className="text-gray-600 transition-colors hover:text-gray-900">
                 T사관 소개
               </Link>
               <a
-                href={`${HUB}/explain/service`}
+                href={POLICY.terms}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-600 transition-colors hover:text-gray-900"
@@ -39,7 +40,7 @@ export function SiteFooter() {
                 이용약관
               </a>
               <a
-                href={`${HUB}/explain/refund`}
+                href={POLICY.refund}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-600 transition-colors hover:text-gray-900"
@@ -47,7 +48,7 @@ export function SiteFooter() {
                 환불규정
               </a>
               <a
-                href={`${HUB}/explain/privacy`}
+                href={POLICY.privacy}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-gray-900 hover:underline"

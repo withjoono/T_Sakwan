@@ -5,7 +5,7 @@
  * (불일치하면 구조화 데이터가 통째로 무시된다.)
  */
 
-import { ENTITY_SENTENCE } from "./about"
+import { COMPANY, ENTITY_SENTENCE } from "./about"
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tsakwan.kr"
 export const SITE_NAME = "T사관"
@@ -15,7 +15,7 @@ export const SITE_NAME = "T사관"
  * 빌드마다 오늘 날짜를 넣지 말 것 — 내용이 그대로인데 매번 "수정됨"을 주장하면
  * AI 검색의 신선도 판단에서 신뢰도만 깎인다. 본문을 실제로 고쳤을 때만 바꾼다.
  */
-export const CONTENT_UPDATED = "2026-12-16"
+export const CONTENT_UPDATED = "2026-12-29"
 
 /** 절대 URL. sitemap·JSON-LD는 상대경로를 허용하지 않는다. */
 export const abs = (p: string) => `${SITE_URL}${p.startsWith("/") ? p : `/${p}`}`
@@ -24,12 +24,22 @@ export const abs = (p: string) => `${SITE_URL}${p.startsWith("/") ? p : `/${p}`}
 export const ORGANIZATION = {
   "@type": "EducationalOrganization",
   "@id": abs("/#organization"),
-  name: "(주)거북스쿨",
+  name: COMPANY.name,
+  legalName: COMPANY.name,
+  /** 사업자등록번호 */
+  taxID: COMPANY.bizNo,
   alternateName: [SITE_NAME, "티사관"],
   description: ENTITY_SENTENCE,
   url: SITE_URL,
   logo: abs("/logo.png"),
   telephone: "+82-42-484-3356",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: "+82-42-484-3356",
+    areaServed: "KR",
+    availableLanguage: "ko",
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "화랑로 211 성북구 기술창업센터 105호",

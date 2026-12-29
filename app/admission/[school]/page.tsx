@@ -289,7 +289,7 @@ export default async function SchoolAdmissionPage({
           <Link href="/1cha" className="rounded-2xl border bg-card p-5 transition-colors hover:border-primary">
             <div className="text-sm font-semibold text-foreground">1차 합불예측</div>
             <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-              제출 분포를 바탕으로 1차 통과 가능성을 계산합니다.
+              가채점 원점수를 표준점수로 바꾸고 제출자 가운데 위치를 보여 줍니다.
             </p>
           </Link>
         </div>

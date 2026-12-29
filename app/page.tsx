@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const SCHOOL_CODES: Record<string, string> = { army: "KMA", navy: "KNA", airforce: "KAFA", nursing: "AFNA", police: "KNPU" }
 const tools = [
   { icon: BookOpen, label: "모의고사", title: "실전처럼 풀고, 정확하게 점검", body: "기출과 T사관 모의고사로 시험에 익숙해지세요.", href: "/mock", action: "모의고사 시작" },
-  { icon: Target, label: "1차 합불예측", title: "내 점수에서 다음 목표까지", body: "성적을 입력하고 학교별 예측 결과를 확인하세요.", href: "/1cha", action: "내 성적 확인" },
+  { icon: Target, label: "1차 합불예측", title: "내 점수에서 다음 목표까지", body: "가채점 점수를 표준점수로 바꾸고 제출자 가운데 위치를 확인하세요.", href: "/1cha", action: "내 성적 확인" },
   { icon: CalendarDays, label: "학습관리", title: "오늘의 공부를 내일의 실력으로", body: "플래너와 오답 정리로 나만의 공부 흐름을 만드세요.", href: "/planner", action: "플래너 열기" },
 ]
 const BAN_HREF = "/promo/ban"

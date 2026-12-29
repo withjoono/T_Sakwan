@@ -5,7 +5,11 @@ import Navigation from "@/components/navigation"
 import { PageIntro } from "@/components/page-intro"
 import JsonLd from "@/components/json-ld"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { BAN_ACTIVITIES, BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS, BAN_STARTS_TEXT, CLASS_INFO, COMPANY, ENTITY_SENTENCE, MONTHLY_FEE, OFFERS, PREPARING, REFUND_EXAMPLE, REFUND_RULES, TEACHERS, TEACHERS_TEXT, TEAM } from "@/lib/about"
+import {
+  ACCOUNT_FACTS, ACCURACY, BAN_ACTIVITIES, BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS, BAN_STARTS_TEXT, CLASS_INFO, COMPANY,
+  ENTITY_SENTENCE, HUB_SITE, MOCK_REFUND_RULES, MONTHLY_FEE, OFFERS, POLICY, PREPARING, PRIVACY_FACTS, REFUND_EXAMPLE,
+  REFUND_RULES, TEACHERS, TEACHERS_TEXT, TEAM, TSKOOL_RELATION,
+} from "@/lib/about"
 import { TeacherCards } from "@/components/teacher-cards"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 
@@ -14,7 +18,7 @@ import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
  * 값은 전부 lib/about.ts 에서 온다. 여기서 숫자·이력을 따로 쓰지 말 것.
  */
 
-const TITLE = "T사관 소개 — 운영진·강사진, 서비스와 비용, 2028 사관반 개강일 | T사관"
+const TITLE = "T사관 소개 — 운영사·강사진, 요금과 환불, 정확도, 개인정보 | T사관"
 const DESCRIPTION =
   "T사관은 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장과 사관 수업 7~8년 국영수 강사진(국어 박다운, 수학 박준혁·박은우, 영어 윤희송), 육·해·공사 출신 면접 선생님, 합격생 멘토가 함께하는 사관학교·경찰대 준비 플랫폼입니다. 1차 기출 자동 채점 무료, T사관 모의고사 1회 무료(5회 180,000원), 합격생 1:1 멘토링·2028 겨울방학 사관반 월 33만원(3개월 단위), 사관반 2026년 12월 28일·2027년 1월 4일 개강."
 
@@ -28,7 +32,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "T사관은 학원인가요, 온라인 서비스인가요?",
-    a: "온라인 서비스입니다. 사관학교 1차 기출 채점, T사관 모의고사, 성적 분석, 1차 합불 예측은 웹에서 바로 쓰고, 합격생 1:1 멘토링은 주 1회 화상으로 진행합니다. 운영에는 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장이 함께합니다.",
+    a: "온라인 서비스입니다. 사관학교 1차 기출 채점, T사관 모의고사, 성적 분석, 1차 환산점수 계산은 웹에서 바로 쓰고, 합격생 1:1 멘토링은 주 1회 화상으로 진행합니다. 운영에는 20년 넘게 사관학교 입시 학원을 운영해 온 아이엔지 사관학원 원장이 함께합니다.",
   },
   {
     q: "누가 가르치고 관리하나요?",
@@ -48,7 +52,7 @@ const FAQ = [
   },
   {
     q: "지방에 살아도 이용할 수 있나요?",
-    a: "네. 기출 채점·모의고사·성적 분석·합불 예측은 웹에서, 1:1 멘토링은 화상으로 진행해 사는 곳과 관계없이 이용할 수 있습니다.",
+    a: "네. 기출 채점·모의고사·성적 분석·환산점수 계산은 웹에서, 1:1 멘토링은 화상으로 진행해 사는 곳과 관계없이 이용할 수 있습니다.",
   },
   {
     q: "경찰대 준비생도 쓸 수 있나요?",
@@ -63,10 +67,53 @@ const FAQ = [
     a: `학원법 시행령의 교습비 반환 기준을 따릅니다. ${REFUND_RULES.join(" ")} ${REFUND_EXAMPLE}`,
   },
   {
+    q: "점수 계산은 얼마나 정확한가요?",
+    a: "체력검정은 육사·해사·국간사 배점표의 579개 값을 2027학년도 모집요강 정리본과 대조해 모두 일치하는 것을 확인했습니다(2026-12-29). 1차 환산점수는 2027학년도 제출이 50건이 안 되어 참고용이며, 검증된 합격선이 없어 합격·불합격은 판정하지 않습니다.",
+  },
+  {
+    q: "T스쿨 로그인은 무엇이고 어떤 정보를 쓰나요?",
+    a: `${TSKOOL_RELATION} 로그인하면 T사관은 회원 번호, 이름(별명), 회원 유형, 이메일을 받아 씁니다.`,
+  },
+  {
     q: "고객센터 연락처와 사업자 정보는요?",
     a: `고객센터 전화는 ${COMPANY.phones.join(", ")}입니다. 운영사는 ${COMPANY.name}(대표 ${COMPANY.ceo}, 사업자등록번호 ${COMPANY.bizNo}), 주소는 ${COMPANY.address}입니다.`,
   },
 ]
+
+/** 첫 열이 행 제목인 표. 이미지가 아닌 <table> 이어야 검색 로봇이 읽는다. */
+function FactTable({ label, head, rows }: { label: string; head: string[]; rows: string[][] }) {
+  return (
+    <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white" tabIndex={0} role="region" aria-label={label}>
+      <table className={`w-full text-left text-sm ${head.length > 2 ? "min-w-[720px]" : ""}`}>
+        <thead className="bg-gray-50 text-gray-600">
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" className="whitespace-nowrap px-4 py-3 font-bold">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100">
+          {rows.map(([first, ...rest]) => (
+            <tr key={first} className="align-top">
+              <th scope="row" className={`px-4 py-4 text-gray-900 ${head.length > 2 ? "min-w-[9rem] font-bold" : "font-normal"}`}>{first}</th>
+              {rest.map((c, i) => (
+                <td key={i} className={`px-4 py-4 text-gray-700 ${c.length <= 5 ? "whitespace-nowrap" : ""}`}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function PolicyLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-700 underline">
+      {children}
+    </a>
+  )
+}
 
 export default function AboutPage() {
   return (
@@ -85,7 +132,7 @@ export default function AboutPage() {
             description: ENTITY_SENTENCE,
             inLanguage: "ko-KR",
             about: { "@id": abs("/#organization") },
-            dateModified: "2026-12-17",
+            dateModified: "2026-12-29",
           },
           ...TEACHERS.map((t) => ({
             "@type": "Person",
@@ -295,11 +342,7 @@ export default function AboutPage() {
               </ul>
               <p className="mt-4 rounded-xl bg-gray-50 p-4 text-sm text-gray-700">{REFUND_EXAMPLE}</p>
               <p className="mt-4 text-xs text-gray-500">
-                T사관 모의고사 패키지처럼 T스쿨에서 결제한 상품은{" "}
-                <a href="https://www.tskool.kr/explain/refund" className="underline" target="_blank" rel="noopener noreferrer">
-                  T스쿨 환불정책
-                </a>
-                을 따릅니다. 수업료 환불 기준은 수업 공지와 함께 안내합니다.
+                T사관 모의고사 패키지처럼 T스쿨에서 결제한 상품은 아래 기준을 따릅니다. 수업료 환불 기준은 수업 공지와 함께 안내합니다.
               </p>
             </div>
             <div className="rounded-2xl border border-gray-200 p-6">
@@ -325,6 +368,51 @@ export default function AboutPage() {
               </dl>
             </div>
           </div>
+          <h3 className="mt-12 text-xl font-bold text-gray-900">T사관 모의고사 패키지 환불 기준</h3>
+          <p className="mt-2 text-sm text-gray-600">T스쿨에서 결제하는 상품에 적용되는 {COMPANY.name} 이용약관과 환불규정에서 옮긴 내용입니다.</p>
+          <FactTable label="모의고사 패키지 환불 기준과 근거 조항" head={["기준", "근거"]} rows={MOCK_REFUND_RULES.map((r) => [r.rule, r.basis])} />
+          <p className="mt-3 text-sm text-gray-500">
+            요약과 원문이 다르면 원문이 우선합니다. 원문: <PolicyLink href={POLICY.refund}>환불규정</PolicyLink>,{" "}
+            <PolicyLink href={POLICY.terms}>이용약관</PolicyLink> (확인 {POLICY.checked})
+          </p>
+        </div>
+      </section>
+
+      {/* 정확도 */}
+      <section id="accuracy" className="scroll-mt-24 border-b border-gray-100 bg-white py-16">
+        <div className="container mx-auto max-w-5xl px-6">
+          <h2 className="text-3xl font-bold text-gray-900">점수와 정보는 무엇을 근거로 하나요</h2>
+          <p className="mt-3 text-gray-600">근거 자료, 확인한 내용, 아직 안 되는 것을 함께 적습니다. 점수는 모두 연습용 참고값입니다.</p>
+          <FactTable
+            label="항목별 근거와 한계"
+            head={["항목", "근거", "확인한 내용", "한계"]}
+            rows={ACCURACY.map((a) => [a.item, a.source, a.checked, a.limit])}
+          />
+        </div>
+      </section>
+
+      {/* 계정·개인정보 */}
+      <section id="account" className="scroll-mt-24 border-b border-gray-100 bg-gray-50 py-16">
+        <div className="container mx-auto max-w-5xl px-6">
+          <h2 className="text-3xl font-bold text-gray-900">T스쿨 계정과 개인정보</h2>
+          <p className="mt-3 text-gray-600">{TSKOOL_RELATION}</p>
+          <FactTable
+            label="기능별로 쓰는 정보와 저장되는 곳"
+            head={["기능", "로그인", "쓰는 정보", "저장되는 곳"]}
+            rows={ACCOUNT_FACTS.map((a) => [a.feature, a.login, a.data, a.where])}
+          />
+          <h3 className="mt-10 text-xl font-bold text-gray-900">가입과 보관</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-gray-700">
+            {PRIVACY_FACTS.map((p) => (
+              <li key={p.fact}>
+                {p.fact} <span className="text-sm text-gray-500">({p.basis})</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-gray-500">
+            조항은 <PolicyLink href={POLICY.privacy}>개인정보처리방침</PolicyLink> 기준입니다 (확인 {POLICY.checked}). 계정은{" "}
+            <PolicyLink href={HUB_SITE}>T스쿨</PolicyLink>에서 만들고 탈퇴합니다. 개인정보 보호책임자: {COMPANY.privacy.name}, {COMPANY.privacy.phone}, {COMPANY.privacy.email}
+          </p>
         </div>
       </section>
 

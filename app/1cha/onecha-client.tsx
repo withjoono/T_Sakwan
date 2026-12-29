@@ -65,6 +65,9 @@ import {
 const EXAM_DATE = new Date("2026-08-01T00:00:00+09:00")
 const THIS_YEAR = 2027
 
+/** 화면 첫 값. 손대지 않고 누른 제출은 저장하지 않는다 — 응시자 분포가 이 값으로 쏠린다(2026-12-29 확인) */
+const SAMPLE = { kor: 60, eng: 60, mathCom: 44, mathSel: 14 } as const
+
 const TONE = {
   emerald: { badge: "bg-emerald-100 text-emerald-700", text: "text-emerald-700", bar: "bg-emerald-500", ring: "ring-emerald-200 border-emerald-400" },
   amber: { badge: "bg-amber-100 text-amber-700", text: "text-amber-700", bar: "bg-amber-500", ring: "ring-amber-200 border-amber-400" },
@@ -75,11 +78,11 @@ export default function OneChaPage() {
   const [target, setTarget] = useState<School>("육군사관학교")
   const [track, setTrack] = useState<Track>("인문")
   const [gender, setGender] = useState<Gender>("남")
-  const [kor, setKor] = useState(60)
-  const [eng, setEng] = useState(60)
-  const [mathCom, setMathCom] = useState(44)
+  const [kor, setKor] = useState<number>(SAMPLE.kor)
+  const [eng, setEng] = useState<number>(SAMPLE.eng)
+  const [mathCom, setMathCom] = useState<number>(SAMPLE.mathCom)
   const [mathSelName, setMathSelName] = useState<MathSelect>("확률과통계")
-  const [mathSel, setMathSel] = useState(14)
+  const [mathSel, setMathSel] = useState<number>(SAMPLE.mathSel)
 
   const [result, setResult] = useState<Estimate | null>(null)
   const [summary, setSummary] = useState<SummaryData | null>(null)
@@ -125,11 +128,13 @@ export default function OneChaPage() {
     setLoading(true)
     setError("")
     try {
-      const data = await submitScores(input)
+      const untouched =
+        kor === SAMPLE.kor && eng === SAMPLE.eng && mathCom === SAMPLE.mathCom && mathSel === SAMPLE.mathSel
+      const data = await (untouched ? estimateScores(input) : submitScores(input))
       setResult(data)
       setSummary(await fetchSummary(track, gender))
     } catch (e) {
-      setError(e instanceof Error ? e.message : "예측에 실패했습니다. 잠시 후 다시 시도해 주세요.")
+      setError(e instanceof Error ? e.message : "계산하지 못했습니다. 잠시 후 다시 시도해 주세요.")
     } finally {
       setLoading(false)
     }
@@ -149,6 +154,9 @@ export default function OneChaPage() {
   const mine = result ? verdictOf(result.schools, target) : undefined
   const segMeta = mine?.segment ? SEGMENT_META[mine.segment as Segment] : null
   const tone = segMeta ? TONE[segMeta.tone] : TONE.amber
+  // 합격선이 하나도 없으면 서버가 cut·prob·segment 를 전부 null 로 준다.
+  // 그때도 환산점수와 분포 위치는 보여 주고, 판정과 연락처 입력(상세 예측)은 숨긴다.
+  const hasCut = result ? result.schools.some((s) => s.cut !== null) : false
 
   const bins = useMemo(() => {
     if (!result || !summary) return []
@@ -161,7 +169,7 @@ export default function OneChaPage() {
       <Navigation />
 
       {/* Hero */}
-      <PageIntro eyebrow="FIRST ROUND PREDICTION" title="내 성적에서, 다음 가능성까지." description="학교와 성적을 입력하고 1차 예측 결과를 확인하세요. 예측은 지원 판단을 위한 참고 자료입니다." />
+      <PageIntro eyebrow="FIRST ROUND PREDICTION" title="내 성적에서, 다음 가능성까지." description="가채점 원점수를 표준점수로 바꾸고, 같은 모집단위 제출자 가운데 내 위치를 보여 줍니다. 지금은 검증된 합격선이 없어 합격·불합격은 판정하지 않습니다." />
 
       {/* STEP 1 · 입력 */}
       <section className="border-b border-gray-100 bg-gray-50 py-12">
@@ -263,7 +271,7 @@ export default function OneChaPage() {
                     </>
                   ) : (
                     <>
-                      올해 합격 가능성 확인하기 <ArrowRight className="ml-2 h-5 w-5" />
+                      환산점수 계산하기 <ArrowRight className="ml-2 h-5 w-5" />
                     </>
                   )}
                 </Button>
@@ -278,16 +286,17 @@ export default function OneChaPage() {
       </section>
 
       {/* STEP 2 · 결과 */}
-      {result && mine && segMeta && (
+      {result && mine && (
         <section className="bg-white py-12">
           <div className="container mx-auto max-w-5xl px-6">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1">
               <BarChart3 className="h-4 w-4 text-red-700" />
-              <span className="text-xs font-bold text-red-700">STEP 2 · 올해 합불 판정</span>
+              <span className="text-xs font-bold text-red-700">{segMeta ? "STEP 2 · 올해 합불 판정" : "STEP 2 · 환산 결과"}</span>
             </div>
 
-            <Card className={`border-2 ${tone.ring} ring-1`}>
+            <Card className={segMeta ? `border-2 ${tone.ring} ring-1` : "border-2 border-gray-300"}>
               <CardContent className="p-6 md:p-8">
+                {segMeta ? (
                 <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                   <div>
                     <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone.badge}`}>
@@ -320,6 +329,19 @@ export default function OneChaPage() {
                     </div>
                   </div>
                 </div>
+                ) : (
+                  <div>
+                    <h3 className="text-3xl font-bold text-gray-900 md:text-4xl">
+                      내 환산점수 {formatScore(mine.myScore, mine.scale)}점
+                    </h3>
+                    <p className="mt-2 text-sm text-gray-600">
+                      {target} · {track}계열 {gender}자 · {SCALE_LABEL[mine.scale]}
+                    </p>
+                    <p className="mt-3 max-w-2xl text-gray-700">
+                      검증된 합격선이 아직 없어 합격·불합격은 판정하지 않습니다. 과목별 환산 내역과 같은 모집단위 제출자 가운데 위치를 확인하세요.
+                    </p>
+                  </div>
+                )}
 
                 {/* 근거 지표 */}
                 <div className="mt-6 grid grid-cols-3 divide-x divide-gray-100 rounded-xl border border-gray-100 bg-gray-50 py-4 text-center">
@@ -330,8 +352,8 @@ export default function OneChaPage() {
                   />
                   <Stat
                     label={`${THIS_YEAR} 예상 합격선`}
-                    value={mine.cut !== null ? formatScore(mine.cut, mine.scale) : "—"}
-                    sub={mine.note ?? "추정치"}
+                    value={mine.cut !== null ? formatScore(mine.cut, mine.scale) : "없음"}
+                    sub={mine.cut !== null ? (mine.note ?? "추정치") : "검증된 자료 확보 전"}
                   />
                   <Stat
                     label="모집단위 내 내 위치"
@@ -361,10 +383,13 @@ export default function OneChaPage() {
 
                 <button
                   onClick={() => {
-                    const text = `사관 1차 가채점 — 올해 ${SCHOOL_SHORT[target].short} 합격 가능성 ${mine.prob}%래! 너도 해봐 👉`
+                    const text =
+                      mine.prob !== null
+                        ? `사관 1차 가채점 — 올해 ${SCHOOL_SHORT[target].short} 합격 가능성 ${mine.prob}%래! 너도 해봐 👉`
+                        : `사관 1차 가채점 — ${SCHOOL_SHORT[target].short} 환산점수 ${formatScore(mine.myScore, mine.scale)}점. 너도 계산해 봐 👉`
                     const url = typeof window !== "undefined" ? window.location.href : ""
                     if (typeof navigator !== "undefined" && navigator.share) {
-                      void navigator.share({ title: "사관 1차 합불 예측", text, url })
+                      void navigator.share({ title: "사관 1차 환산점수", text, url })
                     } else if (typeof navigator !== "undefined" && navigator.clipboard) {
                       void navigator.clipboard.writeText(`${text} ${url}`)
                     }
@@ -414,9 +439,9 @@ export default function OneChaPage() {
                       {mine.scale === "standard_sum" && mine.cut !== null && (
                         <Legend color="bg-emerald-200" text={`합격권 (${mine.cut.toFixed(1)} 이상)`} />
                       )}
-                      <Legend color="bg-gray-200" text="합격선 미만" />
+                      <Legend color="bg-gray-200" text={hasCut ? "합격선 미만" : `다른 제출자 (모두 ${summary.total}명)`} />
                     </div>
-                    {mine.scale === "kma_50" && (
+                    {hasCut && mine.scale === "kma_50" && (
                       <p className="mt-2 text-[11px] text-gray-400">
                         육사는 반영 기본점수(50점 만점) 척도로 선발하므로, 이 분포에는 합격선을 표시하지 않습니다.
                       </p>
@@ -429,10 +454,12 @@ export default function OneChaPage() {
             {/* STEP 3 · 학교별 상세 */}
             <div className="mt-10">
               <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1">
-                <Lock className="h-4 w-4 text-red-700" />
-                <span className="text-xs font-bold text-red-700">STEP 3 · 학교별 상세 예측 + 2차 로드맵</span>
+                {hasCut && <Lock className="h-4 w-4 text-red-700" />}
+                <span className="text-xs font-bold text-red-700">
+                  {hasCut ? "STEP 3 · 학교별 상세 예측 + 2차 로드맵" : "STEP 3 · 학교별 환산점수"}
+                </span>
               </div>
-              {unlocked ? (
+              {unlocked || !hasCut ? (
                 <DetailResult schools={result.schools} />
               ) : (
                 <LeadGate
@@ -449,8 +476,11 @@ export default function OneChaPage() {
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
               <div>
                 본 결과는 <b>모의 추정치</b>입니다. 각 사관학교는 본인 1차 성적은 공개하지만{" "}
-                <b>합격 커트라인은 공식 발표하지 않습니다.</b> 표시된 합격선은 입시 기사·업계 추정을 취합한 값입니다.
-                또한 표준점수 산식의 평균·표준편차는 올해 전체 응시생 통계라 가채점 시점엔 확정할 수 없어, 누적된
+                <b>합격 커트라인은 공식 발표하지 않습니다.</b>{" "}
+                {hasCut
+                  ? "표시된 합격선은 입시 기사·업계 추정을 취합한 값입니다."
+                  : "검증된 합격선 자료를 확보하기 전에는 판정을 표시하지 않습니다."}{" "}
+                해사는 2027 요강이 과목별 100점 환산을 쓰지만 여기서는 표준점수 합으로 보여 줍니다. 표준점수 산식의 평균·표준편차는 올해 전체 응시생 통계라 가채점 시점엔 확정할 수 없어, 누적된
                 익명 제출로 추정합니다 — 제출이 쌓일수록 정확해집니다. 실제 합격은 2차(체력·면접·신체검사)와 수능
                 최저·모집정원에 따라 달라집니다.
               </div>
@@ -578,14 +608,18 @@ function DetailResult({ schools }: { schools: SchoolVerdict[] }) {
                     {SCHOOL_SHORT[s.school].icon} {s.school}
                   </div>
                   <div className="text-xs text-gray-400">
-                    {SCALE_LABEL[s.scale]} · 내 점수 {formatScore(s.myScore, s.scale)}
+                    {SCALE_LABEL[s.scale]}
+                    {s.cut !== null && ` · 내 점수 ${formatScore(s.myScore, s.scale)}`}
                   </div>
                 </div>
                 {meta && <span className={`rounded-full px-3 py-1 text-xs font-bold ${t.badge}`}>{meta.label}</span>}
               </div>
 
               {s.cut === null ? (
-                <p className="text-sm text-gray-400">{s.note ?? "합격선 데이터가 없습니다"}</p>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-3xl font-black text-gray-900">{formatScore(s.myScore, s.scale)}</span>
+                  <span className="text-sm text-gray-500">합격선 자료 없음</span>
+                </div>
               ) : (
                 <>
                   <div className="mb-2 flex items-baseline justify-between">

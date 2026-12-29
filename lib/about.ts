@@ -9,7 +9,9 @@
  *   · 박준혁 이력: 운영자 드라이브 '이력서' 폴더 메모(박준혁쌤.txt)
  *   · 박다운·윤희송: 이력 미수령 → 이름·과목만. 이력을 받으면 career 에 추가(지어내지 말 것)
  *   · 사진: public/teachers/*.webp (360×360). 윤희송 사진 없음 → 이름 첫 글자
- * - 사관반 개강일: 2026-12-16 운영자 답변 (비용·정원은 미정 → 쓰지 않음)
+ * - 사관반 개강일: 2026-12-16 운영자 답변
+ * - 사관반 비용: 2026-12-29 운영자 답변 — "월 33만원, 3개월 단위", 강의 없이 관리·컨설팅. 총액(99만원)으로 쓰지 말 것.
+ *   1개월만 등록하는 가격은 미정 → 쓰지 않음. 정원은 미정
  * - 멘토링 월 48만원: 2026-12-16 운영자 확인(실제 운영 중)
  * - 모의고사 가격: lib/sakwan/mock-products.ts
  *
@@ -105,6 +107,10 @@ export const BAN_STARTS: BanStart[] = [
 
 export const BAN_STARTS_TEXT = BAN_STARTS.map((s) => `${s.label} ${s.text}`).join(" · ")
 
+/** 사관반 비용 — 월 단가로 표기하고 3개월 단위 등록임을 함께 쓴다 */
+export const BAN_FEE = "월 33만원 (3개월 단위 등록)"
+export const BAN_FEE_DETAIL = "월 33만원이며 3개월 단위로 등록합니다. 국영수 강의는 포함하지 않고, 멘토의 계획 수립·플래너 검사·시험·생기부 관리를 받는 관리형 반입니다."
+
 export type Offer = {
   name: string
   what: string
@@ -154,7 +160,8 @@ export const OFFERS: Offer[] = [
   {
     name: "2028 겨울방학 사관반",
     what: "육사·해사·공사·국간사·경찰대 반별 운영. 멘토와 방학 계획 수립, 매일 플랜·학습량 경쟁, 주 1회 플래너 검사, 사관 1차 형식 시험 점수 경쟁, 생기부 관리.",
-    price: `${BAN_STARTS_TEXT} · 비용은 상담 시 안내`,
+    price: `${BAN_FEE} · ${BAN_STARTS_TEXT}`,
+    priceValue: "330000",
     href: "/promo/ban",
   },
   {

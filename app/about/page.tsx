@@ -5,7 +5,7 @@ import Navigation from "@/components/navigation"
 import { PageIntro } from "@/components/page-intro"
 import JsonLd from "@/components/json-ld"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { BAN_STARTS, BAN_STARTS_TEXT, COMPANY, ENTITY_SENTENCE, OFFERS, PREPARING, TEACHERS, TEACHERS_TEXT, TEAM } from "@/lib/about"
+import { BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS, BAN_STARTS_TEXT, COMPANY, ENTITY_SENTENCE, OFFERS, PREPARING, TEACHERS, TEACHERS_TEXT, TEAM } from "@/lib/about"
 import { TeacherCards } from "@/components/teacher-cards"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 
@@ -36,11 +36,11 @@ const FAQ = [
   },
   {
     q: "2028학년도 대비 겨울방학 사관반은 언제 개강하나요?",
-    a: `${BAN_STARTS_TEXT}입니다. 육사·해사·공사·국간사·경찰대 반으로 나눠 운영하며, 비용과 신청 방법은 상담으로 안내합니다.`,
+    a: `${BAN_STARTS_TEXT}입니다. 육사·해사·공사·국간사·경찰대 반으로 나눠 운영합니다. ${BAN_FEE_DETAIL} 신청은 상담으로 안내합니다.`,
   },
   {
     q: "비용은 얼마인가요?",
-    a: "사관학교 1차 기출 응시·자동 채점과 학교별 전형 안내는 무료입니다. T사관 모의고사는 1회 무료, 5회 패키지 180,000원입니다. 합격생 1:1 멘토링은 월 48만원(주 1회 화상 관리, 월 1회 학부모 상담, 월 1회 학생 상담 포함)입니다.",
+    a: "사관학교 1차 기출 응시·자동 채점과 학교별 전형 안내는 무료입니다. T사관 모의고사는 1회 무료, 5회 패키지 180,000원입니다. 합격생 1:1 멘토링은 월 48만원(주 1회 화상 관리, 월 1회 학부모 상담, 월 1회 학생 상담 포함), 겨울방학 사관반은 월 33만원(3개월 단위 등록)입니다.",
   },
   {
     q: "국어·영어·수학 강의도 들을 수 있나요?",
@@ -148,7 +148,7 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-5xl px-6">
           <p className="text-sm font-bold text-emerald-700">2028학년도 대비</p>
           <h2 className="mt-1 text-3xl font-bold text-gray-900">겨울방학 사관반 개강일</h2>
-          <p className="mt-3 text-gray-600">육사·해사·공사·국간사·경찰대 반으로 나눠 운영합니다. 비용과 신청 방법은 상담으로 안내합니다.</p>
+          <p className="mt-3 text-gray-600">육사·해사·공사·국간사·경찰대 반으로 나눠 운영합니다. 비용은 <b className="text-gray-900">{BAN_FEE}</b>이고, 신청 방법은 상담으로 안내합니다.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {BAN_STARTS.map((s) => (
               <div key={s.iso} className="flex items-center gap-4 rounded-2xl border border-emerald-200 bg-white p-6">

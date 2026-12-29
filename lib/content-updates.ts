@@ -2,10 +2,10 @@
 export const CONTENT_UPDATES: Record<string, string> = {
   "/": "2026-12-18",
   "/silgi": "2026-12-18",
-  "/about": "2026-12-16",
-  "/promo": "2026-12-16",
+  "/about": "2026-12-29",
+  "/promo": "2026-12-29",
   "/promo/start": "2026-11-11",
-  "/promo/ban": "2026-12-16",
+  "/promo/ban": "2026-12-29",
   "/promo/winter": "2026-11-25",
   "/promo/guide": "2026-09-18",
   "/promo/blog": "2026-12-16",

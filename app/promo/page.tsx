@@ -23,7 +23,7 @@ import {
 import JsonLd from "@/components/json-ld"
 import { SCHOOL_LIST } from "@/lib/admission"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
-import { BAN_STARTS_TEXT, ENTITY_SENTENCE } from "@/lib/about"
+import { BAN_FEE_DETAIL, BAN_STARTS_TEXT, ENTITY_SENTENCE } from "@/lib/about"
 
 /*
  * /promo — T사관 사용자 모집용 서비스 소개 페이지 (2026-10 재작성)
@@ -105,7 +105,7 @@ const FAQ = [
   },
   {
     q: "2028 겨울방학 사관반은 언제 개강하나요?",
-    a: `${BAN_STARTS_TEXT}입니다. 육사·해사·공사·국간사·경찰대 반으로 나눠 운영하고, 비용과 신청 방법은 상담으로 안내합니다.`,
+    a: `${BAN_STARTS_TEXT}입니다. 육사·해사·공사·국간사·경찰대 반으로 나눠 운영합니다. ${BAN_FEE_DETAIL} 신청은 상담으로 안내합니다.`,
   },
   {
     q: "어떤 계정으로 이용하나요?",
@@ -117,7 +117,7 @@ const FAQ = [
   },
   {
     q: "비용은 어떻게 되나요?",
-    a: "전형 안내와 사관학교 기출 응시·채점은 로그인하면 별도 결제 없이 이용합니다. T사관 모의고사는 1회 무료이고 5회 패키지는 180,000원, 합격생 1:1 멘토링 정규 프로그램은 월 48만원입니다.",
+    a: "전형 안내와 사관학교 기출 응시·채점은 로그인하면 별도 결제 없이 이용합니다. T사관 모의고사는 1회 무료이고 5회 패키지는 180,000원, 합격생 1:1 멘토링 정규 프로그램은 월 48만원, 겨울방학 사관반은 월 33만원(3개월 단위 등록)입니다.",
   },
   {
     q: "1차 합불 예측은 어떻게 계산하나요?",

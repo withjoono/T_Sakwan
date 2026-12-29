@@ -15,7 +15,7 @@ import {
   Trophy,
 } from "lucide-react"
 import JsonLd from "@/components/json-ld"
-import { BAN_STARTS_TEXT } from "@/lib/about"
+import { BAN_FEE, BAN_FEE_DETAIL, BAN_STARTS_TEXT } from "@/lib/about"
 import { abs, breadcrumb, faqPage, graph } from "@/lib/seo"
 import "./ban.css"
 
@@ -39,7 +39,8 @@ const APPLY_HREF = ""
 /** 확정되면 채운다. 빈 값은 모집 요약에서 빠진다. 예: "2026.12.01 ~ 12.20", "반별 10명", "월 00만원" */
 const RECRUIT_PERIOD = ""
 const RECRUIT_QUOTA = ""
-const RECRUIT_FEE = ""
+/** 2026-12-29 운영자 확정: 월 33만원, 3개월 단위 (lib/about.ts BAN_FEE) */
+const RECRUIT_FEE = BAN_FEE
 
 const TITLE = "2028 겨울방학 사관반 — 12월 28일·1월 4일 개강 | 육사·해사·공사·국간사·경찰대반 | T사관"
 const DESCRIPTION =
@@ -189,7 +190,11 @@ const FAQ = [
     q: "신청은 어떻게 하나요?",
     a: APPLY_HREF
       ? "이 페이지의 「사관반 신청하기」 버튼으로 신청합니다."
-      : "이 페이지의 「상담 요청하기」 버튼으로 연락처를 남기면 개강일·비용·신청 방법을 안내해 드립니다.",
+      : "이 페이지의 「상담 요청하기」 버튼으로 연락처를 남기면 반 배정과 신청 방법을 안내해 드립니다.",
+  },
+  {
+    q: "비용은 얼마인가요?",
+    a: BAN_FEE_DETAIL,
   },
   {
     q: "언제 개강하나요?",
@@ -576,7 +581,7 @@ export default function PromoBanPage() {
                     <a className="solid-link" href="#apply" data-tskool-consult="expert">
                       상담 요청하기 <ArrowRight size={18} />
                     </a>
-                    <p className="pmb-apply-note">연락처를 남기시면 개강일·비용·신청 방법을 안내해 드립니다.</p>
+                    <p className="pmb-apply-note">{BAN_FEE} · 연락처를 남기시면 반 배정과 신청 방법을 안내해 드립니다.</p>
                   </>
                 )}
               </div>

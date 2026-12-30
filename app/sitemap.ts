@@ -32,6 +32,13 @@ const ENTRIES: Entry[] = [
   { path: "/promo/ban", priority: 0.8, changeFrequency: "monthly" },
   { path: "/promo/winter", priority: 0.8, changeFrequency: "monthly" },
   { path: "/promo/guide", priority: 0.7, changeFrequency: "monthly" },
+  // 학교별 2028 대비 랜딩 — 허브 + 5개. 2028 시행계획이 공고되면 내용이 크게 바뀐다.
+  { path: "/promo/2028", priority: 0.9, changeFrequency: "monthly" },
+  ...ADMISSION_SLUGS.map((slug) => ({
+    path: `/promo/2028/${slug}`,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
   ...BLOG_POSTS.map(p => ({ path: `/promo/blog/${p.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
   { path: "/promo/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/1cha", priority: 0.9, changeFrequency: "weekly" },

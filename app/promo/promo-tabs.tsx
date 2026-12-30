@@ -2,13 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BookOpenCheck, Gift, Newspaper, Snowflake, Sparkles, Swords } from "lucide-react"
+import { BookOpenCheck, Flag, Gift, Newspaper, Snowflake, Sparkles, Swords } from "lucide-react"
 
 const TABS = [
   { href: "/promo", label: "서비스 소개", icon: Sparkles },
   { href: "/promo/mock", label: "무료 모의고사", icon: Gift },
   { href: "/promo/start", label: "2028 시작 이벤트", icon: Gift },
   { href: "/promo/ban", label: "사관반 모집", icon: Swords },
+  { href: "/promo/2028", label: "2028 학교별", icon: Flag },
   { href: "/promo/winter", label: "겨울방학 플랜", icon: Snowflake },
   { href: "/promo/guide", label: "사용법", icon: BookOpenCheck },
   { href: "/promo/blog", label: "블로그", icon: Newspaper },
